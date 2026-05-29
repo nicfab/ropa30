@@ -152,3 +152,6 @@ vite.config.ts.timestamp-*
 # File temporanei di lavoro
 /tmp/ropa30_*.json
 
+
+# macOS
+.DS_Store
