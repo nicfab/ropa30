@@ -156,7 +156,6 @@ deploy.sh
 # File temporanei di lavoro
 /tmp/ropa30_*.json
 
-
 # macOS
 .DS_Store
 docs/templates-bozze/Archive.zip
