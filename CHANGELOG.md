@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.1] - 2026-12-19
 
+Archived: DOI [10.5281/zenodo.25409298](https://doi.org/10.5281/zenodo.25409298) ·
+SWHID [`swh:1:dir:32181c3ece8a426cbc3d11bc40c44a768d0aca83`](https://archive.softwareheritage.org/swh:1:dir:32181c3ece8a426cbc3d11bc40c44a768d0aca83;origin=https://codeberg.org/nicfab/ropa30.git;visit=swh:1:snp:0b34ac66770e02474e81acae8f4392d1a272d735;anchor=swh:1:rel:434cb24ed1b9e0f2d4ca62ca23b494e1bd9da1ea)
+
 ### Changed
 - Licence: additional terms under Section 7 of the AGPL-3.0
   (`ADDITIONAL-TERMS.md`): no legal advice; attribution to the author; marking
