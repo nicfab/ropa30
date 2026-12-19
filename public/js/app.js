@@ -1,6 +1,8 @@
 /*
  * ropa30 — app.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Alpine.js component for ropa30 (CSP-safe build, @alpinejs/csp).
  * Settings schema v2: uiLanguage (display, persisted) +

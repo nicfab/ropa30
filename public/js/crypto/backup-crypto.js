@@ -1,6 +1,8 @@
 /*
  * ropa30 — crypto/backup-crypto.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Optional password-based encryption of the full backup envelope.
  * WebCrypto only: no libraries, no network, nothing stored.

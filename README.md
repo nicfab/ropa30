@@ -116,6 +116,13 @@ No open items. Proposals and bug reports are welcome on [Codeberg](https://codeb
 ropa30 is released under the **GNU Affero General Public License v3.0 or later**
 (AGPL-3.0-or-later). See [LICENSE](LICENSE) for the full text.
 
+Additional terms under Section 7 of the AGPL-3.0 apply (no legal advice,
+author attribution, marking of modified versions, use of the author's name,
+names and trademarks, indemnification): see
+[ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md). The author's moral rights and his
+rights to his name and to the distinctive signs of ropa30 are reserved for
+every version.
+
 ---
 
 ## Author

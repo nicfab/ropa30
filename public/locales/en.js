@@ -1,6 +1,8 @@
 /*
  * ropa30 — locales/en.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * English interface strings (i18n). This file holds ONLY UI text and the
  * human labels for enum codes — never user content of the register, which
@@ -24,7 +26,8 @@ export default {
     ariaTipoRegistro: 'Type of register',
     skipToContent: 'Skip to main content',
     brandTagline: 'The GDPR Article 30 register, simplified.',
-    footerLicense: 'Released under AGPL-3.0-or-later',
+    footerLicense: 'Released under AGPL-3.0-or-later, with additional terms',
+    footerLicenseAria: 'Released under AGPL-3.0-or-later, with additional terms (text on Codeberg, opens in a new tab)',
     footerAuthor: 'Built by',
     footerRepoLabel: 'Source & issues',
     footerEmailLabel: 'Email',

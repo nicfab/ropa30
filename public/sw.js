@@ -1,6 +1,8 @@
 /*
  * ropa30 — sw.js (Service Worker)
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Offline support for a local-first PWA.
  *

@@ -1,6 +1,8 @@
 /*
  * ropa30 — db.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Persistence layer for ropa30 (Dexie over IndexedDB). All data stays local.
  * Data model: see SCHEMA_VERSION in schema.js. Contains the step migrations

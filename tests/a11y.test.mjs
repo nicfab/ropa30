@@ -1,6 +1,8 @@
 /*
  * ropa30 — tests/a11y.test.mjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Automated accessibility checks (WCAG 2.1 AA) that can run without a browser:
  *   1. colour contrast of the theme tokens in src/tailwind.css, light and dark

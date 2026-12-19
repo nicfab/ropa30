@@ -1,6 +1,8 @@
 /*
  * ropa30 — importers/restore.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * File-reading side of the restore flow, the mirror of exporters/backup.js.
  * Under a strict CSP (no inline, no network) it reads a user-picked File via

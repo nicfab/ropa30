@@ -123,6 +123,13 @@ Nessuna voce aperta. Proposte e segnalazioni sono benvenute su [Codeberg](https:
 ropa30 è rilasciato sotto **GNU Affero General Public License v3.0 o successiva**
 (AGPL-3.0-or-later). Vedi [LICENSE](LICENSE) per il testo completo.
 
+Si applicano termini aggiuntivi ai sensi della sezione 7 della AGPL-3.0
+(esclusione del valore di consulenza legale, attribuzione all'autore,
+indicazione delle versioni modificate, uso del nome dell'autore, nomi e
+marchi, manleva): vedi [ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md). I diritti
+morali dell'autore e i suoi diritti sul nome e sui segni distintivi di ropa30
+sono riservati per ogni versione.
+
 ---
 
 ## Autore

@@ -1,6 +1,8 @@
 /*
  * ropa30 — exporters/registro-common.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * PURE shared model for tabular exports (XLSX / ODS). Turns the processing
  * activities into a neutral { headers, rows, meta } table by flattening

@@ -1,6 +1,8 @@
 /*
  * ropa30 — tests/migration.test.mjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Tests of the data-model migrations in public/js/db.js (v4 -> v5 and the
  * idempotence of the chain), without a browser: Dexie is replaced by a stub

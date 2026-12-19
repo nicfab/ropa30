@@ -1,6 +1,8 @@
 /*
  * ropa30 — tests/editor.test.mjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Tests of the editor and detail view-models for the parties under
  * Art. 30(1)(a) (joint controllers) and Art. 30(2)(a) (controllers on whose

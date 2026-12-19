@@ -1,6 +1,8 @@
 /*
  * ropa30 — detail.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * PURE module: builds the read-only detail view-model for a processing
  * activity (GDPR Art. 30). No Alpine, no DOM, no window — it receives a

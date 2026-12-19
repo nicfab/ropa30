@@ -2,6 +2,8 @@
 <!--
   ropa30 — index.html
   SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Nicola Fabiano
+  Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
   Strict CSP; Alpine.js CSP build (property/method names only).
   Icons: inline SVG <symbol> sprite + static <use> (no emoji, no network).
 -->
@@ -1566,7 +1568,11 @@
             <span x-text="L.footerEmailLabel">Email</span>
           </button>
         </div>
-        <div x-text="footerLicense">Rilasciato sotto AGPL-3.0-or-later</div>
+        <a href="https://codeberg.org/nicfab/ropa30/src/branch/main/ADDITIONAL-TERMS.md"
+           target="_blank" rel="noopener noreferrer"
+           x-bind:aria-label="L.footerLicenseAria"
+           class="text-brand-700 hover:text-brand-900 hover:underline"
+           x-text="footerLicense">Rilasciato sotto AGPL-3.0-or-later, con termini aggiuntivi</a>
       </div>
     </footer>
 

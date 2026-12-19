@@ -1,6 +1,8 @@
 /*
  * ropa30 — exporters/xlsx.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * XLSX export of the whole register. Consumes the neutral { headers, rows, meta }
  * model from registro-common.js and builds a single-sheet workbook via SheetJS

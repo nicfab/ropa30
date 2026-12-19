@@ -1,6 +1,8 @@
 /*
  * ropa30 — tests/schema.test.mjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Tests of the data specification (public/schema/v1/*.schema.json), version 1.1;
  * every rule of the superseded draft 0.2 (public/schema/v0) is kept unchanged.

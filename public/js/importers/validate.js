@@ -1,6 +1,8 @@
 /*
  * ropa30 — importers/validate.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * PURE validation of a backup envelope. No database, no DOM: depends only on
  * version constants from schema.js, so it is unit-testable in Node and can be

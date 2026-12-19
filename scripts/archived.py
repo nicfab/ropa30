@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # ropa30 — scripts/archived.py
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Nicola Fabiano
+# Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
 #
 # Riga Archived (CHANGELOG) e tabella delle versioni (wiki IT/EN) per una release:
 # DOI di versione da Zenodo, SWHID da Software Heritage, verificati sul tag locale.

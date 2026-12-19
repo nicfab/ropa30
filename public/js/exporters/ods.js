@@ -1,6 +1,8 @@
 /*
  * ropa30 — exporters/ods.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Native OpenDocument Spreadsheet (.ods) export of the whole register.
  * Consumes the neutral { headers, rows, meta } model and writes a minimal but

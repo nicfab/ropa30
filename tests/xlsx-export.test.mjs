@@ -1,6 +1,8 @@
 /*
  * ropa30 — tests/xlsx-export.test.mjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * End-to-end test of the XLSX export with the SheetJS build actually shipped
  * to users (public/js/lib/xlsx.full.min.js), without a browser:

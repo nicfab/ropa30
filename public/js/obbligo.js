@@ -1,6 +1,8 @@
 /*
  * ropa30 — obbligo.js
  * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Nicola Fabiano
+ * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * PURE module: indicative assessment of the obligation to record a processing
  * activity under Art. 30(5) GDPR. No Alpine, no DOM: unit-testable in Node.
