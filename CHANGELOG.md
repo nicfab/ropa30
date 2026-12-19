@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Templates: the Italian texts cite legislation in the Italian style (for example
+  "art. 6, par. 1, lett. a)" instead of "art. 6(1)(a)"), with uniform references to
+  legislation and typos corrected; the English texts use the GDPR terminology
+  ("controller", "processor") and EU English spelling. All 35 templates move to a new
+  version with a changelog entry, so records created from earlier versions show the
+  update notice. No substantive change to the content of the templates.
+
 ## [1.8.0] - 2026-12-19
 
 Archived: DOI [10.5281/zenodo.25416460](https://doi.org/10.5281/zenodo.25416460) ·
