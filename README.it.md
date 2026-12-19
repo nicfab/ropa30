@@ -21,7 +21,7 @@ e della sicurezza.
 > **Policy del repository.** Lo sviluppo primario avviene su **Codeberg**
 > ([codeberg.org/nicfab/ropa30](https://codeberg.org/nicfab/ropa30)).
 > Questo repository GitHub è un mirror in sola lettura, fornito per favorire la
-> reperibilità. Apri issue e pull request su Codeberg.
+> reperibilità. Apri le issue su Codeberg.
 
 ---
 
@@ -64,7 +64,7 @@ nessun account da creare, nessun cloud a cui fidarsi.
   campo. Le date sono in formato ISO 8601 e il catalogo dei modelli usa i
   termini W3C DCAT / Dublin Core per le versioni (`version`, `issued`,
   `modified`). I dati sono esportabili in JSON e il loro formato è documentato
-  da una specifica dei dati pubblica (JSON Schema, versione 1.1): vedi
+  da una specifica dei dati pubblica (JSON Schema, versione 1.2): vedi
   [`public/schema/v1`](public/schema/v1/README.md).
 
 - **🌱 Semplicità "Steve Jobs".** Nessuna installazione, nessun account,
@@ -90,7 +90,7 @@ nessun account da creare, nessun cloud a cui fidarsi.
 - Indicazioni GDPR contestuali per ogni campo dell'editor e per ogni sezione della scheda dell'organizzazione
 - Catalogo di 35 modelli pronti all'uso (12 generali, 23 per studi legali), da adattare alla propria organizzazione, con versioni e avviso di aggiornamento
 - Unità organizzative, con filtro nell'elenco dei trattamenti e negli export
-- Esportazione in PDF, XLSX e ODS
+- Esportazione in PDF, XLSX, ODS e Markdown; il documento Markdown comprende una verifica di completezza rispetto all'art. 30 e un'impronta di integrità (SHA-256)
 - Backup e ripristino completi in JSON, con cifratura facoltativa tramite password (AES-256)
 - Local-first: tutti i dati restano nel browser (IndexedDB), senza backend né connessioni esterne
 - Progressive Web App installabile e utilizzabile offline
@@ -98,7 +98,7 @@ nessun account da creare, nessun cloud a cui fidarsi.
 - Valutazione indicativa, per ciascun trattamento, dell'obbligo di registrazione (art. 30, par. 5), nel testo vigente e in quello modificato dal Regolamento Omnibus IV, con filtro nell'elenco e negli export
 - Contitolari per ciascun trattamento (art. 30, par. 1, lett. a) e, nel registro del responsabile, titolari per conto dei quali si agisce, con rappresentante e DPO ove applicabili (art. 30, par. 2, lett. a)
 - Accessibilità verso WCAG 2.2 AA (nomi accessibili, contrasti, focus da tastiera nelle finestre, dimensione delle aree cliccabili), verificata da test automatici, da un audit axe-core delle schermate principali, dall'uso con la sola tastiera e da un lettore di schermo virtuale: vedi la [dichiarazione di accessibilità](https://codeberg.org/nicfab/ropa30/wiki/Accessibilita)
-- Specifica dei dati pubblica, versione 1.1 (JSON Schema 2020-12), con il riferimento GDPR di ogni campo: [`public/schema/v1`](public/schema/v1/README.md)
+- Specifica dei dati pubblica, versione 1.2 (JSON Schema 2020-12), con il riferimento GDPR di ogni campo: [`public/schema/v1`](public/schema/v1/README.md)
 
 ### Roadmap
 
@@ -147,8 +147,9 @@ membro dell'EDPB Support Pool of Experts.
 
 ## Contributi
 
-I contributi sono benvenuti — segnalazioni di bug, richieste di funzionalità,
-traduzioni e pull request. Vedi [CONTRIBUTING.md](docs/CONTRIBUTING.md) (in arrivo).
+Il progetto non accetta contributi esterni. Segnalazioni di bug e suggerimenti
+sono benvenuti nelle [issue su Codeberg](https://codeberg.org/nicfab/ropa30/issues):
+vedi [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-Per segnalazioni di sicurezza, fai riferimento a [SECURITY.md](docs/SECURITY.md)
-(in arrivo) e **non** aprire issue pubbliche.
+Per le segnalazioni di sicurezza fai riferimento a [SECURITY.md](docs/SECURITY.md)
+e **non** aprire issue pubbliche.

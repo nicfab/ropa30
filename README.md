@@ -20,7 +20,7 @@ background — while remaining rigorous from a legal and security standpoint.
 > **Repository policy.** Primary development happens on **Codeberg**
 > ([codeberg.org/nicfab/ropa30](https://codeberg.org/nicfab/ropa30)).
 > This GitHub repository is a read-only mirror provided for discoverability.
-> Please open issues and pull requests on Codeberg.
+> Please open issues on Codeberg.
 
 ---
 
@@ -47,7 +47,7 @@ to configure, no account to create, no cloud to trust.
 
 ## Core principles
 
-- **🔒 Privacy by design, not by promise.** Your register data never leaves
+- **🔒 Privacy by design, not by promise.** The data of your record never leaves
   your device. No telemetry, no tracking scripts, no third-party requests, no
   cloud sync. Everything is stored locally in your browser using IndexedDB.
 
@@ -59,7 +59,7 @@ to configure, no account to create, no cloud to trust.
   field. Dates use ISO 8601, and the template catalogue uses W3C DCAT / Dublin
   Core terms for versioning (`version`, `issued`, `modified`). Data can be
   exported as JSON, and the data format is documented by a public data
-  specification (JSON Schema, version 1.1): see [`public/schema/v1`](public/schema/v1/README.md).
+  specification (JSON Schema, version 1.2): see [`public/schema/v1`](public/schema/v1/README.md).
 
 - **🌱 Steve Jobs simplicity.** No installation, no account, no configuration
   beyond a short initial setup of the controller's details. Ready-made
@@ -83,7 +83,7 @@ to configure, no account to create, no cloud to trust.
 - Contextual GDPR guidance for each editor field and each section of the organisation sheet
 - Catalogue of 35 ready-to-use templates (12 general-purpose, 23 for law firms), to be adapted to each organisation, with versioning and update notices
 - Organisational units, with filtering in the activity list and in exports
-- Export to PDF, XLSX and ODS
+- Export to PDF, XLSX, ODS and Markdown; the Markdown document includes a completeness check against Article 30 and an integrity fingerprint (SHA-256)
 - Full JSON backup and restore, with optional password-based encryption (AES-256)
 - Local-first: all data stays in the browser (IndexedDB), with no backend and no external connections
 - Installable, offline-capable Progressive Web App
@@ -91,7 +91,7 @@ to configure, no account to create, no cloud to trust.
 - Indicative assessment, for each processing activity, of the obligation to record it under Art. 30(5), in the text in force and as amended by the Omnibus IV Regulation, with a filter in the list and in the exports
 - Joint controllers for each processing activity (Art. 30(1)(a)) and, in the processor's record, the controllers on whose behalf the processor acts, with their representative and DPO where applicable (Art. 30(2)(a))
 - Accessibility towards WCAG 2.2 AA (accessible names, contrast, keyboard focus in dialogs, target size), checked by automated tests, by an axe-core audit of the main screens, by keyboard-only use and by a virtual screen reader: see the [accessibility statement](https://codeberg.org/nicfab/ropa30/wiki/Accessibility)
-- Public data specification, version 1.1 (JSON Schema 2020-12), with the GDPR reference of each field: [`public/schema/v1`](public/schema/v1/README.md)
+- Public data specification, version 1.2 (JSON Schema 2020-12), with the GDPR reference of each field: [`public/schema/v1`](public/schema/v1/README.md)
 
 ### Roadmap
 
@@ -140,8 +140,9 @@ and member of the EDPB Support Pool of Experts.
 
 ## Contributing
 
-Contributions are welcome — bug reports, feature requests, translations, and
-pull requests. Please see [CONTRIBUTING.md](docs/CONTRIBUTING.md) (coming soon).
+The project does not accept external contributions. Bug reports and
+suggestions are welcome in the [issues on Codeberg](https://codeberg.org/nicfab/ropa30/issues):
+see [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-For security issues, please refer to [SECURITY.md](docs/SECURITY.md) (coming soon)
-and do **not** open public issues.
+For security issues, please refer to [SECURITY.md](docs/SECURITY.md) and do
+**not** open public issues.

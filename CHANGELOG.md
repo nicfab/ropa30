@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Export of the record as a Markdown document: a structured document, readable
+  as plain text and convertible to Word and PDF (for example with Pandoc), with
+  the same content as the other exports. It opens with YAML metadata, a
+  document-control table, the details of the organisation and a summary of the
+  activities that also serves as an index; each activity follows with numbered
+  sections. The output is deterministic, contains no HTML, and the text entered
+  by users cannot alter its structure.
+- Completeness check of the record, based on the `x-gdpr` mapping of the data
+  specification: empty fields mapped as mandatory are reported as to be
+  completed, empty fields mapped as "where possible" as to be checked, and the
+  entries of fields mapped as "where applicable" are checked for consistency. A
+  text that consists only of a template placeholder in square brackets counts as
+  empty. The check appears in the Markdown document and is indicative.
+- Integrity fingerprint of the Markdown document: SHA-256 of the text that
+  follows the metadata, written in the metadata and verifiable with standard
+  tools.
+
+### Changed
+- Data specification 1.2.0: new schema `document-metadata.schema.json` for the
+  metadata of the exported Markdown document, and definition of an empty field
+  for the completeness check; data valid under versions 1.0 and 1.1 remains
+  valid.
+- English interface aligned with the English text of the GDPR: "record of
+  processing activities" instead of "register", "controller" and "data
+  protection officer", British spelling. The tagline is unchanged.
+- README and user guide updated.
+
+### Fixed
+- Offline use: the service worker now precaches every module and image the app
+  needs to start. Previously, if the network was lost after the first visit,
+  the app could not start offline.
+- Outcome messages (export, deletion, restore) now follow the interface
+  language when it is changed.
+
 ## [1.7.1] - 2026-12-19
 
 Archived: DOI [10.5281/zenodo.25409298](https://doi.org/10.5281/zenodo.25409298) ·
