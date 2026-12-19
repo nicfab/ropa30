@@ -35,7 +35,7 @@ Three version numbers evolve independently:
 | Data model | `5` | `schemaVersion` in settings and processing activities |
 | Backup format | `1` | `_meta.exportFormatVersion` in backups |
 
-Version 1.2.1 corrects descriptions only: the register under Article 30 is called "record" throughout, each of its elements "processing activity", and "e-mail" is written "email". It also records version 1.0.1 of the Markdown document format, whose labels distinguish the revision of a processing activity from the version of its source template. Field names, codes and validation are unchanged.
+Version 1.2.1 corrects descriptions only: the register under Article 30 is called "record" throughout, each of its elements "processing activity", and "e-mail" is written "email". It also records version 1.0.1 of the Markdown document format, whose labels distinguish the revision of a processing activity from the version of its source template. The descriptions of the template catalogue also state the versioning rule of templates: every change to the text of a template, substantive or editorial, creates a new version, so that a version identifies a single text; `modified` is the date of the last changelog entry. Field names, codes and validation are unchanged.
 
 Version 1.2 describes data model 5 and backup format 1. Compared with version 1.1, it adds the schema of the metadata block of records exported as Markdown documents (`document-metadata.schema.json`); the other schemas are unchanged, and data valid under versions 1.0 and 1.1 remains valid.
 

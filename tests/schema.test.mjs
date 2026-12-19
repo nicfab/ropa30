@@ -190,11 +190,11 @@ valid('processing-activity.schema.json', legacy, 'legacy fonteDeiDati "diretta" 
 console.log('4. Template catalogue (public/data/templates.json)');
 const catalog = JSON.parse(readFileSync(TEMPLATES, 'utf8'));
 valid('template-catalog.schema.json', catalog, `catalogue: ${catalog.templates.length} templates`);
-const ids = new Set();
-let dup = []; let inconsistent = [];
-for (const t of catalog.templates) {
-  if (ids.has(t.templateId)) dup.push(t.templateId);
-  ids.add(t.templateId);
+// Rules not expressible in JSON Schema (see the description of
+// template-catalog.schema.json). Every change to the text of a template,
+// substantive or editorial, creates a new version, so 'modified' is the date
+// of the last changelog entry.
+function problemiModello(t) {
   const cl = t.changelog || [];
   const last = cl[cl.length - 1] || {}; const first = cl[0] || {};
   const increasing = cl.every((e, i) => i === 0 || e.version > cl[i - 1].version);
@@ -202,15 +202,26 @@ for (const t of catalog.templates) {
   const scenEn = (t.scenari?.en || []).map((s) => s.id + ':' + s.art6).join();
   const problems = [];
   if (last.version !== t.version) problems.push(`version ${t.version} != last changelog ${last.version}`);
-  if (t.modified < last.date) problems.push(`modified ${t.modified} earlier than last changelog date ${last.date}`);
+  if (t.modified !== last.date) problems.push(`modified ${t.modified} != last changelog date ${last.date}`);
   if (first.date !== t.issued) problems.push(`issued ${t.issued} != first changelog date ${first.date}`);
   if (!increasing) problems.push('changelog versions not increasing');
   if (t.modified < t.issued) problems.push('modified before issued');
   if (scenIt !== scenEn) problems.push('scenarios differ between it and en');
+  return problems;
+}
+const ids = new Set();
+let dup = []; let inconsistent = [];
+for (const t of catalog.templates) {
+  if (ids.has(t.templateId)) dup.push(t.templateId);
+  ids.add(t.templateId);
+  const problems = problemiModello(t);
   if (problems.length) inconsistent.push(t.templateId + ': ' + problems.join('; '));
 }
 check('templateId unique', dup.length === 0, dup.join(', '));
 check('versions, dates and scenarios consistent', inconsistent.length === 0, inconsistent.join('\n       '));
+const senzaVersione = clone(catalog.templates[0]); senzaVersione.modified = '2099-01-01';
+check('a change without a new version is rejected (modified after the last changelog entry)',
+  problemiModello(senzaVersione).some((p) => p.startsWith('modified ')));
 
 const badTpl = clone(catalog); badTpl.templates[0].preset.fonteDeiDati = 'diretta';
 invalid('template-catalog.schema.json', badTpl, 'legacy fonteDeiDati rejected in a template');

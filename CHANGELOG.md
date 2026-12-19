@@ -16,8 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   versions show the update notice. No substantive change to the content of the templates.
 - Data specification 1.2.1: the descriptions call the register under Article 30
   "record" and each of its elements "processing activity", and write "email"
-  instead of "e-mail"; field names, codes and validation are unchanged. Markdown
-  documents declare specification 1.2.1.
+  instead of "e-mail"; the template catalogue states that every change to the
+  text of a template, including an editorial one, creates a new version. Field
+  names, codes and validation are unchanged. Markdown documents declare
+  specification 1.2.1.
 - Markdown document format 1.0.1: the revision of a processing activity is labelled
   "revision", distinct from the version of its source template; in Italian, the
   elements of a list are called "elemento", as in the editor.
