@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.9.0] - 2026-12-19
 
+Archived: DOI [10.5281/zenodo.25420326](https://doi.org/10.5281/zenodo.25420326) ·
+SWHID [`swh:1:dir:d97aa3013611b67b2e87618a5d52136df925080b`](https://archive.softwareheritage.org/swh:1:dir:d97aa3013611b67b2e87618a5d52136df925080b;origin=https://codeberg.org/nicfab/ropa30.git;visit=swh:1:snp:f7f04a459e001408ca5c2daceb37908c08781de0;anchor=swh:1:rel:a42b2a07acfee2e6caae13200dad3b4725cc5877)
+
 ### Changed
 - Templates: the Italian texts cite legislation in the Italian style (for example
   "art. 6, par. 1, lett. a)" instead of "art. 6(1)(a)"), with uniform references to
