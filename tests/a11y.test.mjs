@@ -135,6 +135,11 @@ const badDialogs = dialogs.filter((d) => {
 check('every dialog has aria-modal and an existing aria-labelledby', badDialogs.length === 0, badDialogs.join('\n       '));
 check('collapsible editor sections expose aria-expanded', /x-on:click="toggleSezione"[^>]*aria-expanded/.test(html));
 check('status messages are live regions', /x-text="exportMessage"[^>]*role="status"/.test(html) && /x-text="restoreMessage"[^>]*role="status"/.test(html));
+const appSrc = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+const chiaviEsito = ['exportFatto', 'exportErrore', 'eliminaFatto', 'eliminaErrore', 'restoreErroreFile', 'restoreSuccesso', 'restoreErroreRipristino'];
+check('outcome messages are translated when shown, so they follow the interface language',
+  !/this\.(export|restore)Message\s*=/.test(appSrc) && /get exportMessage\(\)/.test(appSrc) && /get restoreMessage\(\)/.test(appSrc)
+  && chiaviEsito.every((k) => appSrc.includes(`chiave: '${k}'`) && localeIt.ui[k] && localeEn.ui[k]));
 check('page language is set and follows the UI language', /<html lang="it"[^>]*x-bind:lang="lang"/.test(html));
 check('skip link present', /skipToContent/.test(html));
 const bottoniExport = [...html.matchAll(/<button type="button" x-on:click="esporta(?:PDF|XLSX|ODS|Documento)"[\s\S]*?<\/button>/g)]

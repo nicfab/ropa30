@@ -82,7 +82,7 @@ function ropa30App() {
     isRestoreConfirmOpen: false,  // confirmation dialog visibility
     restoreInCorso: false,        // guard against double submit
     restoreFaraBackup: false,     // true if a safety backup will be downloaded before restore
-    restoreMessage: '',           // localized outcome message
+    _esitoRestore: null,          // outcome of the last restore: { chiave, dettaglio? }
     restoreError: false,          // styles the outcome message as error
     // ---- Encrypted backup (optional) ----
     isBackupCifratoOpen: false,   // export dialog (password + confirmation)
@@ -103,7 +103,7 @@ function ropa30App() {
     isResetConfirmOpen: false,    // reset-all confirmation dialog
     resetInCorso: false,          // reset in progress guard
     eliminaInCorso: false,        // delete in progress guard
-    exportMessage: '',            // localized export outcome
+    _esitoExport: null,           // outcome of the last export or deletion: { chiave }
     exportError: false,
     // ---- PWA ----
     storagePersistente: false,    // navigator.storage persisted state (informational)
@@ -312,8 +312,20 @@ function ropa30App() {
     stampaRegistro() {
       setTimeout(function () { window.print(); }, 0);
     },
+    // Outcome messages are kept as message keys and translated when shown, so
+    // they follow the interface language if it changes afterwards.
+    get exportMessage() {
+      const e = this._esitoExport;
+      return e ? (this.L[e.chiave] || '') : '';
+    },
+    get restoreMessage() {
+      const e = this._esitoRestore;
+      if (!e) return '';
+      const testo = this.L[e.chiave] || '';
+      return e.dettaglio ? testo + ' (' + e.dettaglio + ')' : testo;
+    },
     apriExportMenu() {
-      this.exportMessage = '';
+      this._esitoExport = null;
       this.exportError = false;
       this.isExportMenuOpen = true;
     },
@@ -407,11 +419,11 @@ function ropa30App() {
         const labels = this._exportLabels();
         esportaRegistroXlsx(model, labels);
         this.isExportMenuOpen = false;
-        this.exportMessage = this.L.exportFatto || 'Export completato';
+        this._esitoExport = { chiave: 'exportFatto' };
       } catch (err) {
         console.error('[ropa30] esportaXLSX() error:', err);
         this.exportError = true;
-        this.exportMessage = this.L.exportErrore || 'Errore durante l\u2019export';
+        this._esitoExport = { chiave: 'exportErrore' };
       }
     },
     esportaODS() {
@@ -421,11 +433,11 @@ function ropa30App() {
         const labels = this._exportLabels();
         esportaRegistroOds(model, labels);
         this.isExportMenuOpen = false;
-        this.exportMessage = this.L.exportFatto || 'Export completato';
+        this._esitoExport = { chiave: 'exportFatto' };
       } catch (err) {
         console.error('[ropa30] esportaODS() error:', err);
         this.exportError = true;
-        this.exportMessage = this.L.exportErrore || 'Errore durante l\u2019export';
+        this._esitoExport = { chiave: 'exportErrore' };
       }
     },
     // Markdown document of the register: same activities, extract and
@@ -451,11 +463,11 @@ function ropa30App() {
         });
         scaricaDocumentoRegistro(ris.testo, nomeFileRegistro('md', data, estratto, this._exportLabels().fileSlug));
         this.isExportMenuOpen = false;
-        this.exportMessage = this.L.exportFatto || 'Export completato';
+        this._esitoExport = { chiave: 'exportFatto' };
       } catch (err) {
         console.error('[ropa30] esportaDocumento() error:', err);
         this.exportError = true;
-        this.exportMessage = this.L.exportErrore || 'Errore durante l\u2019export';
+        this._esitoExport = { chiave: 'exportErrore' };
       }
     },
     esportaPDF() {
@@ -887,7 +899,7 @@ function ropa30App() {
     // ---- Restore from backup file (Fase 3) ----
     // Opens the hidden <input type="file"> programmatically.
     apriSelezioneFile() {
-      this.restoreMessage = '';
+      this._esitoRestore = null;
       this.restoreError = false;
       const input = document.getElementById('restore-file-input');
       if (input) { input.value = ''; input.click(); }
@@ -898,7 +910,7 @@ function ropa30App() {
     async fileSelezionato(event) {
       const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
-      this.restoreMessage = '';
+      this._esitoRestore = null;
       this.restoreError = false;
       try {
         const letto = await leggiFileBackup(file);
@@ -916,7 +928,7 @@ function ropa30App() {
         console.error('[ropa30] fileSelezionato() error:', err);
         this.restoreError = true;
         const code = (err && err.message) || 'READ_ERROR';
-        this.restoreMessage = (this.L.restoreErroreFile || 'File non valido') + ' (' + code + ')';
+        this._esitoRestore = { chiave: 'restoreErroreFile', dettaglio: String(code) };
       }
     },
 
@@ -926,7 +938,7 @@ function ropa30App() {
       const { ok, errors, summary } = validateBackupEnvelope(envelope);
       if (!ok) {
         this.restoreError = true;
-        this.restoreMessage = (this.L.restoreErroreFile || 'File non valido') + ' (' + errors.join(', ') + ')';
+        this._esitoRestore = { chiave: 'restoreErroreFile', dettaglio: errors.join(', ') };
         return;
       }
       this.restoreEnvelope = envelope;
@@ -976,7 +988,7 @@ function ropa30App() {
       if (this.restoreInCorso || !this.restoreEnvelope) return;
       this.restoreInCorso = true;
       this.restoreError = false;
-      this.restoreMessage = '';
+      this._esitoRestore = null;
       try {
         // 1) Safety net: download a backup of the CURRENT data first,
         // but ONLY if there is existing data (skip on cold start / empty DB).
@@ -999,14 +1011,14 @@ function ropa30App() {
         this.restoreEnvelope = null;
         this.restoreSummary = null;
         const n = result.counts.processingActivities;
-        this.restoreMessage = (this.L.restoreSuccesso || 'Ripristino completato') + ' (' + n + ')';
+        this._esitoRestore = { chiave: 'restoreSuccesso', dettaglio: String(n) };
         this.restoreError = false;
         this.view = 'lista';
       } catch (err) {
         console.error('[ropa30] confermaRestore() error:', err);
         this.isRestoreConfirmOpen = false;
         this.restoreError = true;
-        this.restoreMessage = this.L.restoreErroreRipristino || 'Errore durante il ripristino';
+        this._esitoRestore = { chiave: 'restoreErroreRipristino' };
       } finally {
         this.restoreInCorso = false;
       }
@@ -1125,13 +1137,13 @@ function ropa30App() {
         await this.caricaTrattamenti();
         this.isEliminaConfirmOpen = false;
         this.tornaAllaLista();
-        this.exportMessage = this.L.eliminaFatto || 'Trattamento eliminato';
+        this._esitoExport = { chiave: 'eliminaFatto' };
         this.exportError = false;
       } catch (err) {
         console.error('[ropa30] confermaElimina() error:', err);
         this.isEliminaConfirmOpen = false;
         this.exportError = true;
-        this.exportMessage = this.L.eliminaErrore || 'Errore durante l\u2019eliminazione';
+        this._esitoExport = { chiave: 'eliminaErrore' };
       } finally {
         this.eliminaInCorso = false;
       }
