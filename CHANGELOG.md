@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-19
+
+### Changed
+- Licence: additional terms under Section 7 of the AGPL-3.0
+  (`ADDITIONAL-TERMS.md`): no legal advice; attribution to the author; marking
+  of modified versions and of their origin; use of the author's name; names,
+  logos and trademarks; indemnification; reservation of the author's moral
+  rights and of his rights to his name and to the distinctive signs of ropa30.
+  The ROPA30 data specification remains under AGPL-3.0-or-later without
+  additional terms.
+- Source files carry a copyright notice and a reference to the additional
+  terms; the footer links the licence notice to them.
+- Contributing guidelines: the project does not accept external contributions;
+  bug reports and suggestions remain welcome in the issues.
+
 ## [1.7.0] - 2026-11-25
 
 Archived: DOI [10.5281/zenodo.24531642](https://doi.org/10.5281/zenodo.24531642) ·
@@ -290,6 +305,7 @@ First public release.
 - Contributing guidelines.
 - Security policy.
 
+[1.7.1]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.1
 [1.7.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.0
 [1.6.1]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.6.1
 [1.6.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.6.0
