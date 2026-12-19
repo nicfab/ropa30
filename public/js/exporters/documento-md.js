@@ -19,7 +19,7 @@
  *     activities (also the index, with links to the headings), completeness
  *     check, the activities with numbered sections, closing attribution and
  *     notice.
- *   - Integrity fingerprint: SHA-256 (FIPS 180-4), lowercase hexadecimal, of the
+ *   - Integrity fingerprint: SHA-256 (FIPS 180-4), hexadecimal in lower case, of the
  *     UTF-8 text that follows the closing line of the front matter, with LF
  *     line endings; written in the front matter only. Verification:
  *       awk 'f; /^---$/ && ++n == 2 { f = 1 }' register.md | shasum -a 256

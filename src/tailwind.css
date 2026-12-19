@@ -12,7 +12,9 @@
  * There is no tailwind.config.js.
  */
 
-@import "tailwindcss";
+/* Automatic source detection is off: only the files listed with @source are
+   scanned, so tests, documentation and scripts cannot add utilities. */
+@import "tailwindcss" source(none);
 
 /* ----------------------------------------------------------------------------
  * @source — files scanned for utility class detection.
