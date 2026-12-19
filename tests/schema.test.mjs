@@ -286,6 +286,23 @@ for (const file of extra) {
 // under version 1.0 remains valid); v1 may only add optional properties and
 // new definitions or new schema files (minor versions, see the compatibility rules).
 console.log('8. Version 1.x extends draft 0.2 (v0) compatibly');
+// Text annotations do not affect validation: patch versions of the specification may
+// correct them (see the compatibility rules in public/schema/v1/README.md).
+const ANNOTAZIONI_TESTUALI = new Set(['title', 'description', '$comment', 'examples']);
+function primoPercorso(o, chiave, p = []) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  for (const [k, v] of Object.entries(o)) {
+    if (k === chiave && typeof v === 'string') return [...p, k];
+    const r = primoPercorso(v, chiave, [...p, k]);
+    if (r) return r;
+  }
+  return null;
+}
+function imposta(o, p, valore) {
+  let n = o;
+  for (const k of p.slice(0, -1)) n = n[k];
+  n[p[p.length - 1]] = valore;
+}
 function estende(a, b, path, errori) {
   if (Array.isArray(a)) {
     if (JSON.stringify(a) !== JSON.stringify(b)) errori.push(path + ' changed');
@@ -294,12 +311,12 @@ function estende(a, b, path, errori) {
   if (a && typeof a === 'object') {
     if (!b || typeof b !== 'object' || Array.isArray(b)) { errori.push(path + ' removed'); return; }
     for (const k of Object.keys(a)) {
-      if (k === '$id' || k === 'x-spec-version') continue;
+      if (k === '$id' || k === 'x-spec-version' || ANNOTAZIONI_TESTUALI.has(k)) continue;
       if (!(k in b)) { errori.push(path + '/' + k + ' removed'); continue; }
       estende(a[k], b[k], path + '/' + k, errori);
     }
     const mappa = path.endsWith('/properties') || path.endsWith('/$defs');
-    for (const k of Object.keys(b)) if (!(k in a) && !mappa) errori.push(path + '/' + k + ' added outside properties/$defs');
+    for (const k of Object.keys(b)) if (!(k in a) && !mappa && !ANNOTAZIONI_TESTUALI.has(k)) errori.push(path + '/' + k + ' added outside properties/$defs');
     return;
   }
   if (a !== b) errori.push(path + ' changed');
@@ -317,6 +334,20 @@ function estende(a, b, path, errori) {
     estende(s0, schemas[f], '', errori);
     check(`${f}: compatible extension of v0`, errori.length === 0, errori.slice(0, 5).join('; '));
   }
+  // Controls: the comparison still detects a change that affects validation,
+  // and ignores only text annotations.
+  const base0 = JSON.parse(readFileSync(new URL(f0[0], V0), 'utf8'));
+  const percorso = primoPercorso(base0, 'type');
+  const conTipo = JSON.parse(JSON.stringify(schemas[f0[0]]));
+  if (percorso) imposta(conTipo, percorso, 'altered');
+  const e1 = [];
+  estende(base0, conTipo, '', e1);
+  check('control: a changed validation keyword is detected', percorso !== null && e1.length > 0);
+  const conDescrizione = JSON.parse(JSON.stringify(schemas[f0[0]]));
+  conDescrizione.description = 'altered';
+  const e2 = [];
+  estende(base0, conDescrizione, '', e2);
+  check('control: a changed description is accepted', e2.length === 0, e2.join('; '));
 }
 
 // ---------------------------------------------------------------------------
