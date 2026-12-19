@@ -50,7 +50,7 @@ export default {
 
     welcomePunto2: 'Local-first: nessun account, nessun cloud, dati conservati nel browser',
 
-    welcomePunto3: 'Open source e con export del registro in PDF, XLSX e ODS',
+    welcomePunto3: 'Open source, con esportazione del registro in PDF, XLSX, ODS e Markdown',
 
     welcomePunto4: 'Backup in formato JSON per conservare i tuoi dati e ripristinarli quando vuoi',
 
@@ -260,6 +260,8 @@ export default {
     exportXlsxDesc: 'Per elaborazione in Microsoft Excel.',
     exportOds: 'ODS',
     exportOdsDesc: 'Per LibreOffice / OpenDocument.',
+    exportDocumento: 'Markdown',
+    exportDocumentoDesc: 'Documento strutturato, convertibile in Word e PDF, con verifica di completezza.',
     exportChiudi: 'Chiudi',
     exportFatto: 'Export completato',
     exportErrore: 'Errore durante l’export del registro'
@@ -365,6 +367,84 @@ export default {
       c: 'c) sorveglianza sistematica su larga scala di una zona accessibile al pubblico'
     }
   },
+  // ---- Markdown document of the register (exporters/documento-md.js) ----
+  // The keys of the "ropa30" metadata block are language-neutral identifiers
+  // (public/schema/v1/document-metadata.schema.json); "commenti" holds their
+  // labels, written as YAML comments. '_titolo' labels an object key itself.
+  documento: {
+    keywords: ['GDPR', 'art. 30', 'registro delle attività di trattamento'],
+    controllo: 'Controllo del documento',
+    voce: 'Voce',
+    valore: 'Valore',
+    ambito: 'Ambito',
+    registroCompleto: 'Registro completo',
+    attivitaIncluse: 'Attività incluse',
+    lingua: 'Lingua',
+    nomiLingua: { it: 'Italiano', en: 'Inglese' },
+    generatoIl: 'Generato il',
+    versioneRopa30: 'Versione di ropa30',
+    modelloDati: 'modello dati',
+    impronta: 'Impronta di integrità',
+    improntaSpiegazione: 'SHA-256 del testo che segue i metadati iniziali',
+    sintesi: 'Sintesi delle attività',
+    colonnaNumero: '#',
+    colonnaAttivita: 'Attività',
+    colonnaCompletezza: 'Completezza',
+    completa: 'Completa',
+    nDaCompletare: '{n} elementi da completare',
+    nDaCompletareUno: '1 elemento da completare',
+    nDaVerificare: '{n} elementi da verificare',
+    nDaVerificareUno: '1 elemento da verificare',
+    verifica: 'Verifica di completezza',
+    riepilogo: 'Attività con elementi da completare o da verificare: {a} su {t}',
+    nessunElemento: 'Nessun elemento da completare o da verificare.',
+    daCompletare: 'Da completare',
+    daVerificare: 'Da verificare',
+    voceN: 'voce {n}',
+    organizzazioneVerifica: 'Dati dell’organizzazione',
+    traduzioniMancanti: 'Traduzioni mancanti',
+    traduzioneMancante: '(traduzione mancante)',
+    notaVerifica: 'La verifica si fonda sulla mappatura dei contenuti dell’art. 30 nella specifica dei dati di ropa30 e ha valore indicativo.',
+    attivita: 'Attività di trattamento',
+    creataIl: 'Creata il',
+    modificataIl: 'Ultima modifica il',
+    versione: 'versione',
+    modelloOrigine: 'Modello di origine',
+    generatoCon: 'Documento generato con ropa30 {versione} (https://ropa30.eu) — Realizzato da Nicola Fabiano.',
+    avvertenza: 'Il documento riporta i dati inseriti dall’organizzazione. I modelli, i testi di guida e la valutazione indicativa dell’obbligo di registrazione (art. 30, par. 5) non costituiscono consulenza legale e non sostituiscono la valutazione del titolare o del responsabile, che resta il solo responsabile del contenuto del registro.',
+    campiOrganizzazione: {
+      denominazione: 'Denominazione',
+      indirizzo: 'Sede (città e Paese)',
+      email: 'Indirizzo email',
+      rappresentante: 'Rappresentante nell’Unione (art. 27)',
+      dpo: 'Responsabile della protezione dei dati'
+    },
+    commenti: {
+      specifica: 'Schema di riferimento dei metadati',
+      versioneSpecifica: 'Versione della specifica dei dati',
+      formatoDocumento: 'Versione del formato del documento',
+      tipoRegistro: 'Tipo di registro',
+      lingua: 'Lingua del documento',
+      numeroAttivita: 'Numero di attività incluse',
+      estratto: {
+        _titolo: 'Ambito del documento',
+        attivo: 'Estratto',
+        unitaOrganizzativa: 'Unità organizzativa',
+        filtroObbligo: 'Filtro sull’obbligo di registrazione'
+      },
+      generatoIl: 'Data e ora di generazione',
+      versioneApplicazione: 'Versione di ropa30',
+      versioneModelloDati: 'Versione del modello dati',
+      completezza: {
+        _titolo: 'Riepilogo della verifica di completezza',
+        attivitaDaCompletare: 'Attività con elementi da completare',
+        attivitaDaVerificare: 'Attività con elementi da verificare',
+        traduzioniMancanti: 'Traduzioni mancanti'
+      },
+      improntaSha256: 'Impronta SHA-256 del testo che segue i metadati'
+    }
+  },
+
   detail: {
     sezioni: {
       identificazione: 'Identificazione',

@@ -50,7 +50,7 @@ export default {
 
     welcomePunto2: 'Local-first: no account, no cloud, data kept in your browser',
 
-    welcomePunto3: 'Open source, with register export to PDF, XLSX and ODS',
+    welcomePunto3: 'Open source, with export of the record to PDF, XLSX, ODS and Markdown',
 
     welcomePunto4: 'JSON backup to keep your data safe and restore it whenever you need',
 
@@ -260,6 +260,8 @@ export default {
     exportXlsxDesc: 'For processing in Microsoft Excel.',
     exportOds: 'ODS',
     exportOdsDesc: 'For LibreOffice / OpenDocument.',
+    exportDocumento: 'Markdown',
+    exportDocumentoDesc: 'Structured document, convertible to Word and PDF, with a completeness check.',
     exportChiudi: 'Close',
     exportFatto: 'Export completed',
     exportErrore: 'Error while exporting the register'
@@ -365,6 +367,84 @@ export default {
       c: '(c) systematic monitoring of a publicly accessible area on a large scale'
     }
   },
+  // ---- Markdown document of the register (exporters/documento-md.js) ----
+  // The keys of the "ropa30" metadata block are language-neutral identifiers
+  // (public/schema/v1/document-metadata.schema.json); "commenti" holds their
+  // labels, written as YAML comments. '_titolo' labels an object key itself.
+  documento: {
+    keywords: ['GDPR', 'Art. 30', 'records of processing activities'],
+    controllo: 'Document control',
+    voce: 'Item',
+    valore: 'Value',
+    ambito: 'Scope',
+    registroCompleto: 'Full record',
+    attivitaIncluse: 'Activities included',
+    lingua: 'Language',
+    nomiLingua: { it: 'Italian', en: 'English' },
+    generatoIl: 'Generated on',
+    versioneRopa30: 'ropa30 version',
+    modelloDati: 'data model',
+    impronta: 'Integrity fingerprint',
+    improntaSpiegazione: 'SHA-256 of the text following the initial metadata',
+    sintesi: 'Summary of activities',
+    colonnaNumero: '#',
+    colonnaAttivita: 'Activity',
+    colonnaCompletezza: 'Completeness',
+    completa: 'Complete',
+    nDaCompletare: '{n} items to complete',
+    nDaCompletareUno: '1 item to complete',
+    nDaVerificare: '{n} items to check',
+    nDaVerificareUno: '1 item to check',
+    verifica: 'Completeness check',
+    riepilogo: 'Activities with items to complete or to check: {a} of {t}',
+    nessunElemento: 'No items to complete or to check.',
+    daCompletare: 'To be completed',
+    daVerificare: 'To be checked',
+    voceN: 'entry {n}',
+    organizzazioneVerifica: 'Data of the organisation',
+    traduzioniMancanti: 'Missing translations',
+    traduzioneMancante: '(missing translation)',
+    notaVerifica: 'The check is based on the mapping of the contents of Art. 30 in the ropa30 data specification and is indicative.',
+    attivita: 'Processing activities',
+    creataIl: 'Created on',
+    modificataIl: 'Last modified on',
+    versione: 'version',
+    modelloOrigine: 'Source template',
+    generatoCon: 'Document generated with ropa30 {versione} (https://ropa30.eu) — Built by Nicola Fabiano.',
+    avvertenza: 'The document contains the data entered by the organisation. The templates, the guidance texts and the indicative assessment of the obligation to keep records (Art. 30(5)) do not constitute legal advice and do not replace the assessment of the controller or processor, who remains solely responsible for the content of the record.',
+    campiOrganizzazione: {
+      denominazione: 'Name',
+      indirizzo: 'Registered office (city and country)',
+      email: 'E-mail address',
+      rappresentante: 'Representative in the Union (Art. 27)',
+      dpo: 'Data protection officer'
+    },
+    commenti: {
+      specifica: 'Metadata schema',
+      versioneSpecifica: 'Version of the data specification',
+      formatoDocumento: 'Version of the document format',
+      tipoRegistro: 'Type of record',
+      lingua: 'Language of the document',
+      numeroAttivita: 'Number of activities included',
+      estratto: {
+        _titolo: 'Scope of the document',
+        attivo: 'Extract',
+        unitaOrganizzativa: 'Organisational unit',
+        filtroObbligo: 'Filter on the obligation to record'
+      },
+      generatoIl: 'Date and time of generation',
+      versioneApplicazione: 'ropa30 version',
+      versioneModelloDati: 'Data model version',
+      completezza: {
+        _titolo: 'Summary of the completeness check',
+        attivitaDaCompletare: 'Activities with items to complete',
+        attivitaDaVerificare: 'Activities with items to check',
+        traduzioniMancanti: 'Missing translations'
+      },
+      improntaSha256: 'SHA-256 fingerprint of the text following the metadata'
+    }
+  },
+
   detail: {
     sezioni: {
       identificazione: 'Identification',
