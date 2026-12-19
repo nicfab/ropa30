@@ -1,23 +1,25 @@
 # Contributing to ropa30
 
-Thank you for your interest in contributing to **ropa30**. This document
-describes how to report issues, propose changes, and submit pull requests.
+Thank you for your interest in **ropa30**.
 
-ropa30 is a privacy-first, local-only Progressive Web App. The project is
-intentionally minimal in scope and dependencies. Contributions that align
-with the project's core principles (privacy by design, simplicity, no
-external services, no telemetry) are very welcome.
+ropa30 is conceived, developed and maintained exclusively by its author,
+Nicola Fabiano, who takes direct responsibility for its technical and legal
+consistency. For this reason **the project does not accept external
+contributions of code, translations, templates or documentation, and pull
+requests are not accepted.**
+
+Your feedback is nevertheless valuable: bug reports and suggestions are
+welcome through the issue tracker, as described below.
 
 ---
 
-## Where development happens
+## Where to report
 
 The **primary repository** is hosted on Codeberg:
 **https://codeberg.org/nicfab/ropa30**
 
-A read-only mirror exists on GitHub for discoverability, but **all issues
-and pull requests must be submitted on Codeberg**. Activity on the GitHub
-mirror will not be tracked.
+The GitHub repository is a read-only mirror. Please open issues on Codeberg
+only: activity on the GitHub mirror is not tracked.
 
 ---
 
@@ -45,56 +47,32 @@ information in bug reports.** Use anonymized examples.
 
 ---
 
-## How to propose a feature
+## How to suggest an improvement
 
-Open an issue with the label `enhancement`. Describe:
+Open an issue with the label `enhancement`. Describe, in your own words:
 
 - The problem you are trying to solve.
 - The use case (who benefits and how).
-- Your proposed solution (if any).
-- Whether the feature is in scope for the MVP or a later release.
+- The solution you have in mind, if any.
 
-Please remember that ropa30 deliberately avoids feature bloat. Proposals
-that compromise the project's core principles (e.g. cloud sync, telemetry,
-third-party integrations that send data outside the browser) will be
-declined regardless of demand.
+Please do not attach code, patches or ready-made texts: describe the idea.
 
----
+ropa30 deliberately avoids feature bloat. Proposals that compromise the
+project's core principles (privacy by design, simplicity, no external
+services, no telemetry, no data leaving the browser) will be declined
+regardless of demand.
 
-## How to submit a pull request
-
-1. Fork the repository on Codeberg.
-2. Create a branch from `main` with a descriptive name
-   (e.g. `feat/export-pdf`, `fix/i18n-italian-typo`).
-3. Make your changes. Keep commits small, focused, and well-described.
-4. Ensure existing functionality is not broken.
-5. Open a pull request against `main`.
-
-Use [Conventional Commits](https://www.conventionalcommits.org/) style for
-commit messages where possible:
-
-- `feat:` — a new feature
-- `fix:` — a bug fix
-- `docs:` — documentation only
-- `style:` — formatting, no code change
-- `refactor:` — code restructuring without behavior change
-- `test:` — adding or fixing tests
-- `chore:` — tooling, build, scaffolding
+Suggestions are evaluated by the author at his sole discretion. By submitting
+a suggestion, you agree that the author may use the ideas it contains, freely
+and without any obligation, to develop ropa30; any resulting implementation is
+written by the author.
 
 ---
 
-## Translations
+## Security issues
 
-ropa30 ships with Italian and English from day one. Additional translations
-are very welcome. To contribute a translation:
-
-1. Open an issue announcing the language you intend to add.
-2. Copy `public/locales/en.json` to `public/locales/<lang>.json`.
-3. Translate all the values (not the keys).
-4. Submit a pull request.
-
-Please use formal register and avoid colloquialisms — ropa30 is a tool
-used in professional and legal contexts.
+Please do not report security vulnerabilities in public issues: follow the
+instructions in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -110,6 +88,10 @@ Be respectful, be patient, assume good faith.
 
 ## License
 
-By contributing to ropa30, you agree that your contributions will be
-licensed under the **GNU Affero General Public License v3.0 or later**
-(AGPL-3.0-or-later), the same license as the project itself.
+ropa30 is released under the GNU Affero General Public License v3.0 or later
+(AGPL-3.0-or-later), with additional terms under Section 7 of that license:
+see [LICENSE](../LICENSE) and [ADDITIONAL-TERMS.md](../ADDITIONAL-TERMS.md).
+Under those terms, anyone may study, modify and redistribute ropa30 in their
+own copy, provided that modified versions comply with the license and the
+additional terms, including the attribution to the author and the marking of
+modified versions.
