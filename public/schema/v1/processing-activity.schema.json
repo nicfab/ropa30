@@ -3,8 +3,8 @@
   "$id": "https://ropa30.eu/schema/v1/processing-activity.schema.json",
   "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
   "title": "ROPA30 - processing activity",
-  "description": "One entry of the record of processing activities (GDPR Art. 30). The same structure serves the controller's record (Art. 30(1)) and the processor's record (Art. 30(2)); 'tipoRegistro' tells which. Field names are those actually stored by ROPA30 (Italian GDPR terminology). Empty values are valid, because a record may be incomplete while it is being drafted: legal completeness is described by the x-gdpr annotations, not by 'required'.",
-  "x-spec-version": "1.2.0",
+  "description": "One processing activity in the record of processing activities (GDPR Art. 30). The same structure serves the controller's record (Art. 30(1)) and the processor's record (Art. 30(2)); 'tipoRegistro' tells which. Field names are those actually stored by ROPA30 (Italian GDPR terminology). Empty values are valid, because a processing activity may be incomplete while it is being drafted: legal completeness is described by the x-gdpr annotations, not by 'required'.",
+  "x-spec-version": "1.2.1",
   "x-ropa30": {
     "dataModelVersion": 5
   },
@@ -56,7 +56,7 @@
         "id": {
           "type": "string",
           "minLength": 1,
-          "description": "Technical identifier of the record, unique within the register."
+          "description": "Technical identifier of the processing activity, unique within the record."
         },
         "tenantId": {
           "type": "string",
@@ -68,7 +68,7 @@
         },
         "tipoRegistro": {
           "$ref": "common.schema.json#/$defs/registerType",
-          "description": "Record the entry belongs to: 'titolare' = controller's record (Art. 30(1)); 'responsabile' = processor's record (Art. 30(2))."
+          "description": "Record the processing activity belongs to: 'titolare' = controller's record (Art. 30(1)); 'responsabile' = processor's record (Art. 30(2))."
         },
         "contitolari": {
           "type": "array",
@@ -131,7 +131,7 @@
         },
         "sourceTemplateId": {
           "type": "string",
-          "description": "Provenance: identifier of the template the record was created from; empty if created from scratch."
+          "description": "Provenance: identifier of the template the processing activity was created from; empty if created from scratch."
         },
         "sourceTemplateVersion": {
           "type": [
@@ -139,7 +139,7 @@
             "null"
           ],
           "minimum": 1,
-          "description": "Provenance: version of the template the record was created from (template 'version'); null if created from scratch or unknown."
+          "description": "Provenance: version of the template the processing activity was created from (template 'version'); null if created from scratch or unknown."
         },
         "sourceTemplateLanguage": {
           "$ref": "common.schema.json#/$defs/languageOrEmpty",
@@ -397,16 +397,16 @@
           "properties": {
             "createdAt": {
               "$ref": "common.schema.json#/$defs/dateTime",
-              "description": "Creation of the record."
+              "description": "Creation of the processing activity."
             },
             "updatedAt": {
               "$ref": "common.schema.json#/$defs/dateTime",
-              "description": "Last update of the record."
+              "description": "Last update of the processing activity."
             },
             "version": {
               "type": "integer",
               "minimum": 1,
-              "description": "Revision counter of the record."
+              "description": "Revision counter of the processing activity."
             }
           },
           "required": [
@@ -418,7 +418,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "All fields of a processing activity, none required. Used as is for template presets (see template-catalog.schema.json); the record itself requires all of them."
+      "description": "All fields of a processing activity, none required. Used as is for template presets (see template-catalog.schema.json); a stored processing activity requires all of them."
     },
     "contitolare": {
       "type": "object",

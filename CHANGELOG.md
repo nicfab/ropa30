@@ -12,8 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "art. 6, par. 1, lett. a)" instead of "art. 6(1)(a)"), with uniform references to
   legislation and typos corrected; the English texts use the GDPR terminology
   ("controller", "processor") and EU English spelling. All 35 templates move to a new
-  version with a changelog entry, so records created from earlier versions show the
-  update notice. No substantive change to the content of the templates.
+  version with a changelog entry, so processing activities created from earlier
+  versions show the update notice. No substantive change to the content of the templates.
+- Data specification 1.2.1: the descriptions call the register under Article 30
+  "record" and each of its elements "processing activity", and write "email"
+  instead of "e-mail"; field names, codes and validation are unchanged. Markdown
+  documents declare specification 1.2.1.
 
 ## [1.8.0] - 2026-12-19
 

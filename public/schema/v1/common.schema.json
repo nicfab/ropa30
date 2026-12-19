@@ -4,7 +4,7 @@
   "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
   "title": "ROPA30 - common definitions",
   "description": "Shared types of the ROPA30 data specification: bilingual texts, dates and code lists. Codes are stored as language-neutral identifiers; their human-readable labels are provided by the application in each language and are never stored in the data.",
-  "x-spec-version": "1.2.0",
+  "x-spec-version": "1.2.1",
   "$defs": {
     "language": {
       "title": "Language",
@@ -21,7 +21,7 @@
     },
     "bilingualText": {
       "title": "Bilingual text",
-      "description": "Free text in Italian and English. Either language may be empty: the register may be kept in one language only, and no automatic translation is performed.",
+      "description": "Free text in Italian and English. Either language may be empty: the record may be kept in one language only, and no automatic translation is performed.",
       "type": "object",
       "properties": {
         "it": { "type": "string", "description": "Italian text." },
@@ -55,7 +55,7 @@
       ]
     },
     "emailOrEmpty": {
-      "title": "E-mail address or empty",
+      "title": "Email address or empty",
       "anyOf": [
         { "type": "string", "format": "email" },
         { "type": "string", "maxLength": 0 }
@@ -63,7 +63,7 @@
     },
     "registerType": {
       "title": "Type of record",
-      "description": "Which record the entry belongs to.",
+      "description": "Which record the processing activity belongs to.",
       "type": "string",
       "oneOf": [
         { "const": "titolare", "description": "Record of the controller (GDPR Art. 30(1))." },
@@ -123,7 +123,7 @@
     },
     "dataSourceStored": {
       "title": "Source of the personal data, as stored",
-      "description": "Current values, plus legacy values that may still be found in records created by earlier versions. Legacy values are never written by the current application and are never rewritten automatically.",
+      "description": "Current values, plus legacy values that may still be found in processing activities created by earlier versions. Legacy values are never written by the current application and are never rewritten automatically.",
       "anyOf": [
         { "$ref": "#/$defs/dataSource" },
         { "const": "diretta", "deprecated": true, "description": "Legacy value (directly from the data subject). Replaced by 'interessato' or 'misto'." }
@@ -210,7 +210,7 @@
       "title": "Audit target",
       "type": "string",
       "oneOf": [
-        { "const": "settings", "description": "The register settings (organisation, DPO, languages)." },
+        { "const": "settings", "description": "The settings of the record (organisation, DPO, languages)." },
         { "const": "processingActivity", "description": "A processing activity." },
         { "const": "database", "description": "The whole database (restore, reset)." }
       ]

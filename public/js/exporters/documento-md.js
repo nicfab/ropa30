@@ -8,7 +8,7 @@
  * PURE builder (no Alpine, no DOM, no DB): unit-testable in Node. The only
  * browser-dependent function is scaricaDocumentoRegistro().
  *
- * FORMAT (document format 1.0.0, data specification 1.2.0)
+ * FORMAT (document format 1.0.0, data specification 1.2.1)
  *   - YAML front matter: standard keys read by Pandoc and static site
  *     generators (title, subtitle, author, date, lang, keywords) and the
  *     "ropa30" block described by public/schema/v1/document-metadata.schema.json.
@@ -52,7 +52,7 @@ import {
 import { APP_VERSION, SCHEMA_VERSION } from '../schema.js';
 
 export const SPECIFICA_METADATI = 'https://ropa30.eu/schema/v1/document-metadata.schema.json';
-export const VERSIONE_SPECIFICA = '1.2.0';
+export const VERSIONE_SPECIFICA = '1.2.1';
 export const FORMATO_DOCUMENTO = '1.0.0';
 
 const { DA_COMPLETARE, DA_VERIFICARE } = ESITO_COMPLETEZZA;

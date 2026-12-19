@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ropa30.eu/schema/v1/settings.schema.json",
   "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
-  "title": "ROPA30 - register settings",
-  "description": "Settings of the register: the organisation keeping it, its representative, the data protection officer and the register languages. In the controller's record the organisation is the controller; in the processor's record it is the processor. Joint controllers are recorded per processing activity. Empty values are valid (e.g. before onboarding is completed).",
-  "x-spec-version": "1.2.0",
+  "title": "ROPA30 - record settings",
+  "description": "Settings of the record: the organisation keeping it, its representative, the data protection officer and the languages of the record. In the controller's record the organisation is the controller; in the processor's record it is the processor. Joint controllers are recorded per processing activity. Empty values are valid (e.g. before onboarding is completed).",
+  "x-spec-version": "1.2.1",
   "x-ropa30": {
     "dataModelVersion": 5
   },
@@ -13,7 +13,7 @@
     "id": {
       "type": "string",
       "minLength": 1,
-      "description": "Technical identifier of the settings record; currently always \"default\"."
+      "description": "Technical identifier of the settings item; currently always \"default\"."
     },
     "tenantId": {
       "type": "string",
@@ -28,7 +28,7 @@
       "description": "Language of the user interface (display only; does not affect the data)."
     },
     "titolare": {
-      "description": "The organisation keeping the register: the controller (Art. 30(1)) or, in the processor's record, the processor (Art. 30(2)). The field name is historical.",
+      "description": "The organisation keeping the record: the controller (Art. 30(1)) or, in the processor's record, the processor (Art. 30(2)). The field name is historical.",
       "type": "object",
       "properties": {
         "denominazione": {
@@ -151,7 +151,7 @@
         },
         "email": {
           "$ref": "common.schema.json#/$defs/emailOrEmpty",
-          "description": "E-mail address (contact details). Art. 30 requires contact details; ROPA30 requires at least the e-mail address and the city and country of the seat.",
+          "description": "Email address (contact details). Art. 30 requires contact details; ROPA30 requires at least the email address and the city and country of the seat.",
           "x-ropa30": {
             "requiredInUI": true
           },
@@ -170,7 +170,7 @@
         },
         "pec": {
           "$ref": "common.schema.json#/$defs/emailOrEmpty",
-          "description": "Certified e-mail address (PEC, Italian registered e-mail): additional contact detail.",
+          "description": "Certified email address (PEC, Italian registered email): additional contact detail.",
           "x-gdpr": [
             {
               "register": "controller",
@@ -294,11 +294,11 @@
         },
         "email": {
           "$ref": "common.schema.json#/$defs/emailOrEmpty",
-          "description": "E-mail address."
+          "description": "Email address."
         },
         "pec": {
           "$ref": "common.schema.json#/$defs/emailOrEmpty",
-          "description": "Certified e-mail address (PEC)."
+          "description": "Certified email address (PEC)."
         },
         "telefono": {
           "type": "string",
@@ -382,11 +382,11 @@
       "description": "Legacy organisation-wide list of joint controllers (data model 4 and earlier). Never editable and normally absent: since data model 5 joint controllers are recorded per processing activity. A non-empty legacy list is preserved by the migration."
     },
     "registro": {
-      "description": "Languages of the register. The primary language must be one of the enabled languages.",
+      "description": "Languages of the record. The primary language must be one of the enabled languages.",
       "type": "object",
       "properties": {
         "lingue": {
-          "description": "Enabled register languages (one or two).",
+          "description": "Enabled languages of the record (one or two).",
           "type": "array",
           "items": {
             "$ref": "common.schema.json#/$defs/language"
@@ -397,7 +397,7 @@
         },
         "linguaPrincipale": {
           "$ref": "common.schema.json#/$defs/language",
-          "description": "Primary register language."
+          "description": "Primary language of the record."
         }
       },
       "required": [

@@ -35,7 +35,7 @@ const addFormats = addFormatsModule.default ?? addFormatsModule;
 const SCHEMA_DIR = new URL('../public/schema/v1/', import.meta.url);
 const TEMPLATES = new URL('../public/data/templates.json', import.meta.url);
 const BASE = 'https://ropa30.eu/schema/v1/';
-const SPEC_VERSION = '1.2.0';
+const SPEC_VERSION = '1.2.1';
 
 // ---------------------------------------------------------------------------
 // Setup

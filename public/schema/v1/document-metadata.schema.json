@@ -3,8 +3,8 @@
   "$id": "https://ropa30.eu/schema/v1/document-metadata.schema.json",
   "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
   "title": "ROPA30 - metadata of an exported document",
-  "description": "Metadata block (key \"ropa30\") in the YAML front matter of a register exported by ROPA30 as a Markdown document. Keys are language-neutral identifiers and do not depend on the language of the document; human-readable labels are supplied by the application in the language of the document. Added in specification 1.2.",
-  "x-spec-version": "1.2.0",
+  "description": "Metadata block (key \"ropa30\") in the YAML front matter of a record exported by ROPA30 as a Markdown document. Keys are language-neutral identifiers and do not depend on the language of the document; human-readable labels are supplied by the application in the language of the document. Added in specification 1.2.",
+  "x-spec-version": "1.2.1",
   "x-ropa30": {
     "documentFormatVersion": "1.0.0"
   },
@@ -75,7 +75,7 @@
     },
     "versioneModelloDati": {
       "const": 5,
-      "description": "Data model version of the exported records."
+      "description": "Data model version of the exported data."
     },
     "completezza": {
       "description": "Summary of the completeness check, based on the x-gdpr mapping of this specification. A field counts as empty when it has no text in either language, or when its text consists only of a placeholder in square brackets left by a template (for example \"[Insert the name of the provider]\"). Informative; it does not constitute legal advice.",
