@@ -10,6 +10,8 @@ abstract: >-
   library of pre-filled templates for common processing activities and
   exports records to XLSX, ODS and PDF. It has no backend and makes no
   external connections: all data is stored locally in the user's browser.
+  It is released under AGPL-3.0-or-later with additional terms under
+  Section 7 of the licence (see ADDITIONAL-TERMS.md).
 authors:
   - family-names: Fabiano
     given-names: Nicola
