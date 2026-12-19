@@ -298,6 +298,22 @@ function primoPercorso(o, chiave, p = []) {
   }
   return null;
 }
+function primoInArray(o, chiave, p = [], inArray = false) {
+  if (Array.isArray(o)) {
+    for (let i = 0; i < o.length; i++) {
+      const r = primoInArray(o[i], chiave, [...p, i], true);
+      if (r) return r;
+    }
+    return null;
+  }
+  if (!o || typeof o !== 'object') return null;
+  for (const [k, v] of Object.entries(o)) {
+    if (inArray && k === chiave && typeof v === 'string') return [...p, k];
+    const r = primoInArray(v, chiave, [...p, k], inArray);
+    if (r) return r;
+  }
+  return null;
+}
 function imposta(o, p, valore) {
   let n = o;
   for (const k of p.slice(0, -1)) n = n[k];
@@ -305,7 +321,10 @@ function imposta(o, p, valore) {
 }
 function estende(a, b, path, errori) {
   if (Array.isArray(a)) {
-    if (JSON.stringify(a) !== JSON.stringify(b)) errori.push(path + ' changed');
+    // Arrays are compared element by element, so that text annotations inside their
+    // elements (for example the description of a oneOf branch) are ignored too.
+    if (!Array.isArray(b) || a.length !== b.length) { errori.push(path + ' changed'); return; }
+    a.forEach((x, i) => estende(x, b[i], path + '/' + i, errori));
     return;
   }
   if (a && typeof a === 'object') {
@@ -348,6 +367,20 @@ function estende(a, b, path, errori) {
   const e2 = [];
   estende(base0, conDescrizione, '', e2);
   check('control: a changed description is accepted', e2.length === 0, e2.join('; '));
+  let trovato = null;
+  for (const f of f0) {
+    const s = JSON.parse(readFileSync(new URL(f, V0), 'utf8'));
+    const p = primoInArray(s, 'description');
+    if (p) { trovato = { f, s, p }; break; }
+  }
+  const e3 = [];
+  if (trovato) {
+    const conArray = JSON.parse(JSON.stringify(schemas[trovato.f]));
+    imposta(conArray, trovato.p, 'altered');
+    estende(trovato.s, conArray, '', e3);
+  }
+  check('control: a changed description inside an array is accepted',
+    trovato !== null && e3.length === 0, e3.join('; '));
 }
 
 // ---------------------------------------------------------------------------
