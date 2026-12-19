@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.8.0] - 2026-12-19
 
+Archived: DOI [10.5281/zenodo.25416460](https://doi.org/10.5281/zenodo.25416460) ·
+SWHID [`swh:1:dir:4841ee8e7722ef8726f7ed89cea2d3c27b210344`](https://archive.softwareheritage.org/swh:1:dir:4841ee8e7722ef8726f7ed89cea2d3c27b210344;origin=https://codeberg.org/nicfab/ropa30.git;visit=swh:1:snp:9330273376ddc91427111d4fdd5850f552b9f2e0;anchor=swh:1:rel:44c7d0b9c2f91d3e49d6e234fe7c81fcef111403)
+
 ### Added
 - Export of the record as a Markdown document: a structured document, readable
   as plain text and convertible to Word and PDF (for example with Pandoc), with
