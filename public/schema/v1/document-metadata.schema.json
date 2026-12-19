@@ -6,7 +6,7 @@
   "description": "Metadata block (key \"ropa30\") in the YAML front matter of a record exported by ROPA30 as a Markdown document. Keys are language-neutral identifiers and do not depend on the language of the document; human-readable labels are supplied by the application in the language of the document. Added in specification 1.2.",
   "x-spec-version": "1.2.1",
   "x-ropa30": {
-    "documentFormatVersion": "1.0.0"
+    "documentFormatVersion": "1.0.1"
   },
   "type": "object",
   "properties": {

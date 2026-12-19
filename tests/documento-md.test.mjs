@@ -210,7 +210,7 @@ for (const lang of ['it', 'en']) {
   check('values of the ropa30 block',
     m.tipoRegistro === 'titolare' && m.lingua === lang && m.numeroAttivita === 2
     && m.versioneApplicazione === APP_VERSION && m.versioneModelloDati === SCHEMA_VERSION
-    && m.versioneSpecifica === '1.2.1' && m.formatoDocumento === '1.0.0' && m.estratto.attivo === false,
+    && m.versioneSpecifica === '1.2.1' && m.formatoDocumento === '1.0.1' && m.estratto.attivo === false,
     JSON.stringify(m));
   check('generation time with offset, no milliseconds',
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(m.generatoIl || ''), m.generatoIl);

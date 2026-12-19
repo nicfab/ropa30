@@ -18,10 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "record" and each of its elements "processing activity", and write "email"
   instead of "e-mail"; field names, codes and validation are unchanged. Markdown
   documents declare specification 1.2.1.
+- Markdown document format 1.0.1: the revision of a processing activity is labelled
+  "revision", distinct from the version of its source template; in Italian, the
+  elements of a list are called "elemento", as in the editor.
+- English interface: the notice of a new template version says that the processing
+  activity has not been changed.
 
 ### Fixed
 - The titles of the detail view and of the editor follow the interface language when
   it is changed while they are open.
+- In the editor, the message shown for an empty list names the button available in
+  that list.
 - The editor follows the interface language in full: changing it while editing
   updates section titles, field labels, choices and guidance, and keeps unsaved
   changes, open sections and open guidance panels.

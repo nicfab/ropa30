@@ -1315,7 +1315,7 @@
                       <!-- listaBil: voci bilingui ripetibili -->
                         <template x-if="campo.isListaBil">
                           <div>
-                            <p x-show="campo.voci.length === 0" class="text-sm text-brand-500 mb-2" x-text="L.editorVuoto"></p>
+                            <p x-show="campo.voci.length === 0" class="text-sm text-brand-500 mb-2" x-text="L.editorVuotoVoci"></p>
                             <div class="space-y-2">
                               <template x-for="(voce, vi) in campo.voci" x-bind:key="vi">
                                 <div class="flex items-start gap-2">
@@ -1352,7 +1352,7 @@
                       <!-- gruppi: righe strutturate ripetibili -->
                         <template x-if="campo.isGruppi">
                           <div>
-                            <p x-show="campo.righe.length === 0" class="text-sm text-brand-500 mb-2" x-text="L.editorVuoto"></p>
+                            <p x-show="campo.righe.length === 0" class="text-sm text-brand-500 mb-2" x-text="L.editorVuotoElementi"></p>
                             <div class="space-y-3">
                               <template x-for="(riga, ri) in campo.righe" x-bind:key="ri">
                                 <div class="rounded-lg border border-brand-200 bg-brand-50/50 p-3" role="group" x-bind:aria-label="riga.ariaGruppo">
