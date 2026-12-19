@@ -32,9 +32,17 @@ repository root, on `main`, with a clean working tree.
       `[X.Y.Z]: https://codeberg.org/nicfab/ropa30/releases/tag/vX.Y.Z`
 - [ ] Commit the version and the CHANGELOG together:
       `docs(changelog): release X.Y.Z`.
-- [ ] Push to `origin` (Codeberg). Codeberg pushes `main` and the tags to the
-      GitHub mirror as soon as they arrive (push mirror with "Sync when commits
-      are pushed"); `git push github main` remains a harmless fallback.
+- [ ] Push to `origin` (Codeberg), then to `github`, and check that GitHub has
+      the same commit: the release on GitHub and the Zenodo archive depend on
+      it, and the Codeberg push mirror is only a periodic fallback (section 10).
+
+```bash
+git push origin main
+git push github main
+git rev-parse HEAD
+git ls-remote https://github.com/nicfab/ropa30.git refs/heads/main   # same hash
+```
+
 - [ ] Deploy and verify on https://ropa30.eu (`./deploy.sh`): the site serves
       the new version
       (`curl -s https://ropa30.eu/js/schema.js | grep APP_VERSION`).
@@ -46,9 +54,11 @@ Use annotated tags: Software Heritage lists them as releases (with their own
 
 ```bash
 git tag -a vX.Y.Z -m "ropa30 vX.Y.Z"
+git cat-file -t vX.Y.Z                      # tag (annotated)
 git push origin vX.Y.Z
-# after a few minutes, check that the mirror has the tag:
-git ls-remote https://github.com/nicfab/ropa30.git refs/tags/vX.Y.Z
+git push github vX.Y.Z
+# GitHub must have the tag, pointing to the release commit:
+git ls-remote https://github.com/nicfab/ropa30.git 'refs/tags/vX.Y.Z^{}'
 ```
 
 ## 4. Release notes
@@ -105,6 +115,10 @@ git rev-parse 'vX.Y.Z^{tree}'   # SWHID = swh:1:dir:<this hash>
 
 - [ ] Copy the contextual SWHID from the archive (**Permalinks**, with
       "Add contextual information").
+- Manual queries to the Software Heritage API with `curl` need a
+  `User-Agent` (for example `curl -A 'ropa30-release-check' …`): without it
+  the archive answers 403, under its users' ethical charter.
+  `scripts/archived.py` is not affected.
 
 ## 8. Archived line in the CHANGELOG
 
@@ -122,7 +136,8 @@ Archived: DOI [10.5281/zenodo.NNNNNNNN](https://doi.org/10.5281/zenodo.NNNNNNNN)
 SWHID [`swh:1:dir:<hash>`](https://archive.softwareheritage.org/<contextual SWHID>)
 ```
 
-- [ ] Commit and push: `docs(changelog): DOI and SWHID for release X.Y.Z`.
+- [ ] Commit `docs(changelog): DOI and SWHID for release X.Y.Z`, then push to
+      `origin` and `github` as in section 2.
 - [ ] Wiki: commit, then `git push origin main` and `git push github main:master`
       (the wiki is a separate repository and is not mirrored).
 
@@ -133,9 +148,12 @@ SWHID [`swh:1:dir:<hash>`](https://archive.softwareheritage.org/<contextual SWHI
 
 ## 10. Maintenance
 
-- The Codeberg push mirror authenticates to GitHub with the fine-grained token
-  `codeberg-mirror-ropa30` (Contents: read and write, repository
-  `nicfab/ropa30` only), which **expires on 31 July 2027**. Before then,
-  generate a new token on GitHub and re-create the push mirror in Codeberg
-  (Settings > Repository > Mirror settings) with "Sync when commits are
-  pushed" enabled; the sync settings cannot be changed on an existing mirror.
+- The Codeberg push mirror to GitHub is a periodic fallback: on 19 December
+  2026 it did not sync on push, so the release pushes to GitHub explicitly
+  (sections 2, 3 and 8). The mirror authenticates to GitHub with the
+  fine-grained token `codeberg-mirror-ropa30` (Contents: read and write,
+  repository `nicfab/ropa30` only), which **expires on 31 July 2027**. Before
+  then, generate a new token on GitHub and re-create the push mirror in
+  Codeberg (Settings > Repository > Mirror settings) with "Sync when commits
+  are pushed" enabled; the sync settings cannot be changed on an existing
+  mirror.
