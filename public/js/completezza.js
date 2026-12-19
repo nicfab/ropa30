@@ -19,9 +19,11 @@
  *   supplementary     not checked
  *
  * The check is language-neutral: a bilingual text counts as filled if either
- * language is filled. Missing translations are counted by the exporters, with
- * the rule of the detail view. The result is informative and does not
- * constitute legal advice.
+ * language is filled. A text that consists only of a template placeholder in
+ * square brackets, such as "[Insert the name of the provider]", counts as
+ * empty. Missing translations are counted by the exporters, with the rule of
+ * the detail view. The result is informative and does not constitute legal
+ * advice.
  *
  * API
  *   ESITO_COMPLETEZZA, REQUISITO               code lists
@@ -56,11 +58,20 @@ const ORGANIZZAZIONE = { titolare: 'Art. 30(1)(a)', responsabile: 'Art. 30(2)(a)
 // Helpers (pure)
 // ---------------------------------------------------------------------------
 
+// Template placeholder: the whole text within one pair of square brackets.
+const SEGNAPOSTO = /^\[[^\[\]]*\]$/;
+
+// A text with content: neither blank nor only a template placeholder.
+function testoCompilato(s) {
+  const t = s.trim();
+  return t !== '' && !SEGNAPOSTO.test(t);
+}
+
 // A plain string or a bilingual {it,en} text, filled in at least one language.
 function compilato(v) {
-  if (typeof v === 'string') return v.trim() !== '';
+  if (typeof v === 'string') return testoCompilato(v);
   if (v && typeof v === 'object') {
-    return ['it', 'en'].some((l) => typeof v[l] === 'string' && v[l].trim() !== '');
+    return ['it', 'en'].some((l) => typeof v[l] === 'string' && testoCompilato(v[l]));
   }
   return false;
 }

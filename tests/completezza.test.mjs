@@ -8,7 +8,8 @@
  *   1. the rules match the x-gdpr mapping of the data specification, and every
  *      field mapped as mandatory, where-applicable or where-possible has a rule;
  *   2. provisions are formatted in the Italian and English styles;
- *   3. controller's record: empty, complete and partial activities;
+ *   3. controller's record: empty, complete and partial activities, template
+ *      placeholders;
  *   4. processor's record;
  *   5. the organisation keeping the record;
  *   6. summary, and inputs never modified.
@@ -182,6 +183,32 @@ console.log("3. Controller's record");
   check('transfer 3 with an adequacy decision: no item', !v.some((x) => x.voce === 3));
   check('status: "to be completed" prevails over "to be checked"', ris.stato === ESITO_COMPLETEZZA.DA_COMPLETARE);
 }
+{
+  // Template placeholders: a text still to be replaced counts as empty.
+  const r = completa(createDefaultProcessingActivity({ id: 'h' }));
+  r.trasferimentiExtraUE = [{ paese: B('[Verificare in base al fornitore scelto]', '[To be verified based on the chosen provider]'),
+    garanziaApplicata: 'scc', riferimentoDocumentazione: B('') }];
+  const paese = () => voci(verificaAttivita(r), PA('trasferimentiExtraUE'));
+  let v = paese();
+  check('placeholder only, in both languages: to be completed (Art. 30(1)(e))',
+    v.length === 1 && v[0].voce === 1 && v[0].esito === ESITO_COMPLETEZZA.DA_COMPLETARE, JSON.stringify(v));
+  r.trasferimentiExtraUE[0].paese = B('  [Paese]  ', '');
+  check('placeholder surrounded by spaces: to be completed', paese().length === 1);
+  r.trasferimentiExtraUE[0].paese = { it: '[Paese]', en: 'United States' };
+  check('placeholder in one language, text in the other: filled', paese().length === 0);
+  r.trasferimentiExtraUE[0].paese = B('Stati Uniti [da confermare]', 'United States [to be confirmed]');
+  check('text containing a placeholder: filled', paese().length === 0);
+  r.trasferimentiExtraUE[0].paese = B('[USA] e [Canada]', '[USA] and [Canada]');
+  check('two bracketed parts are not a single placeholder: filled', paese().length === 0);
+  r.categorieDestinatari = [B('[Inserire le categorie di destinatari]', '[Enter the categories of recipients]')];
+  v = voci(verificaAttivita(r), PA('categorieDestinatari'));
+  check('list made only of placeholders: to be completed (Art. 30(1)(d))',
+    v.length === 1 && v[0].esito === ESITO_COMPLETEZZA.DA_COMPLETARE);
+  r.misureSicurezza = { tecniche: [], organizzative: [], rinvioDocumentale: B('[Rinvio alla policy di sicurezza]', '[Refer to the security policy]') };
+  v = voci(verificaAttivita(r), PA('misureSicurezza'));
+  check('security: a placeholder reference is not enough, to be checked (Art. 30(1)(g))',
+    v.length === 1 && v[0].esito === ESITO_COMPLETEZZA.DA_VERIFICARE);
+}
 
 // ---------------------------------------------------------------------------
 // 4. Processor's record
@@ -254,6 +281,9 @@ console.log('5. Organisation keeping the record');
   s.dpo.contattoPubblico = 'dpo@esempio.it';
   ris = verificaOrganizzazione(s, 'titolare');
   check('DPO with a published contact: complete', ris.stato === ESITO_COMPLETEZZA.COMPLETA, JSON.stringify(ris.voci));
+  s.titolare.email = '[Inserire l\u2019indirizzo email]';
+  check('organisation: placeholder e-mail address to be completed',
+    verificaOrganizzazione(s, 'titolare').voci.some((v) => v.percorso === 'settings.titolare.email' && v.esito === ESITO_COMPLETEZZA.DA_COMPLETARE));
 }
 
 // ---------------------------------------------------------------------------

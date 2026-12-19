@@ -404,7 +404,7 @@ export default {
     organizzazioneVerifica: 'Data of the organisation',
     traduzioniMancanti: 'Missing translations',
     traduzioneMancante: '(missing translation)',
-    notaVerifica: 'The check is based on the mapping of the contents of Art. 30 in the ropa30 data specification and is indicative.',
+    notaVerifica: 'The check is based on the mapping of the contents of Art. 30 in the ropa30 data specification and is indicative. Template texts still to be replaced, shown in square brackets, are treated as not filled in.',
     attivita: 'Processing activities',
     creataIl: 'Created on',
     modificataIl: 'Last modified on',

@@ -404,7 +404,7 @@ export default {
     organizzazioneVerifica: 'Dati dell’organizzazione',
     traduzioniMancanti: 'Traduzioni mancanti',
     traduzioneMancante: '(traduzione mancante)',
-    notaVerifica: 'La verifica si fonda sulla mappatura dei contenuti dell’art. 30 nella specifica dei dati di ropa30 e ha valore indicativo.',
+    notaVerifica: 'La verifica si fonda sulla mappatura dei contenuti dell’art. 30 nella specifica dei dati di ropa30 e ha valore indicativo. I testi dei modelli ancora da sostituire, indicati tra parentesi quadre, sono considerati non compilati.',
     attivita: 'Attività di trattamento',
     creataIl: 'Creata il',
     modificataIl: 'Ultima modifica il',

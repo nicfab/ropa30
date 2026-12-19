@@ -112,7 +112,7 @@ ROPA30 can export a register as a Markdown document (CommonMark with GitHub Flav
 - the standard keys used by document tools such as Pandoc (`title`, `subtitle`, `author`, `date`, `lang`, `keywords`), whose values are in the language of the document;
 - the `ropa30` block, described by `document-metadata.schema.json`, whose keys are language-neutral identifiers. Each key is followed by a comment with its label in the language of the document.
 
-The body contains the same information as the other exports and a completeness check based on the `x-gdpr` mapping. The check is informative and does not constitute legal advice.
+The body contains the same information as the other exports and a completeness check based on the `x-gdpr` mapping. A field counts as empty when it has no text in either language, or when its text consists only of a placeholder in square brackets left by a template (for example "[Insert the name of the provider]"). The check is informative and does not constitute legal advice.
 
 ### Integrity fingerprint
 

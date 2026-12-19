@@ -78,7 +78,7 @@
       "description": "Data model version of the exported records."
     },
     "completezza": {
-      "description": "Summary of the completeness check, based on the x-gdpr mapping of this specification. Informative; it does not constitute legal advice.",
+      "description": "Summary of the completeness check, based on the x-gdpr mapping of this specification. A field counts as empty when it has no text in either language, or when its text consists only of a placeholder in square brackets left by a template (for example \"[Insert the name of the provider]\"). Informative; it does not constitute legal advice.",
       "type": "object",
       "properties": {
         "attivitaDaCompletare": {
