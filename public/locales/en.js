@@ -5,7 +5,7 @@
  * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * English interface strings (i18n). This file holds ONLY UI text and the
- * human labels for enum codes — never user content of the register, which
+ * human labels for enum codes — never user content of the record, which
  * lives in the database as bilingual {it,en} objects.
  *
  * Structure:
@@ -14,7 +14,7 @@
  *
  * Some enum groups are intentionally empty for now (scaffolding); they will
  * be populated in Step B (read-only detail view). app.js does not import the
- * empty ones yet, so leaving them empty is behavior-identical.
+ * empty ones yet, so leaving them empty is behaviour-identical.
  */
 
 export default {
@@ -23,7 +23,7 @@ export default {
     appDescription: 'The GDPR Article 30 register, simplified. A free, local-only web app.',
     langSwitcherLabel: 'Language',
     ariaSezioni: 'Sections',
-    ariaTipoRegistro: 'Type of register',
+    ariaTipoRegistro: 'Type of record',
     skipToContent: 'Skip to main content',
     brandTagline: 'The GDPR Article 30 register, simplified.',
     footerLicense: 'Released under AGPL-3.0-or-later, with additional terms',
@@ -36,15 +36,15 @@ export default {
     footerGuidaLabel: 'Guide',
     footerGuidaUrl: 'https://codeberg.org/nicfab/ropa30/wiki/Home-en',
     btnAzioni: 'Actions',
-    tabRegistroTitolare: 'Controller register',
-    tabRegistroResponsabile: 'Processor register',
-    azioniTitolo: 'Register actions',
+    tabRegistroTitolare: 'Controller\u2019s record',
+    tabRegistroResponsabile: 'Processor\u2019s record',
+    azioniTitolo: 'Actions on the record',
     azioniSottotitolo: 'Backup, restore, export and controller details.',
     azioniChiudi: 'Close',
 
-    welcomeTitolo: 'Records of processing activities',
+    welcomeTitolo: 'Record of processing activities',
 
-    welcomeIntro: 'ropa30 lets you create, update and export the Records of processing activities required by Art. 30 GDPR, local-first and without sending data to external servers.',
+    welcomeIntro: 'ropa30 lets you create, update and export the record of processing activities required by Art. 30 GDPR, local-first and without sending data to external servers.',
 
     welcomePunto1: 'Structure compliant with Art. 30 of Regulation (EU) 2016/679',
 
@@ -56,31 +56,31 @@ export default {
 
     welcomeNotaLingua: 'The interface is in English because that’s your browser’s language. If you prefer another language, pick it from the drop-down menu at the top right: ropa30 will then always use it on this computer, even after you close and reopen the page.',
 
-    welcomeNotaStorage: 'Your data stays saved in your browser. The browser may ask you to allow persistent storage: granting it helps reduce the risk of your data being removed automatically. In any case, export a JSON backup regularly to keep your register safe.',
+    welcomeNotaStorage: 'Your data stays saved in your browser. The browser may ask you to allow persistent storage: granting it helps reduce the risk of your data being removed automatically. In any case, export a JSON backup regularly to keep your record safe.',
 
     welcomeComeIniziare: 'How would you like to start?',
 
     welcomeImportTitolo: 'I already have a backup',
 
-    welcomeImportTesto: 'Import a JSON backup file and restore an existing register.',
+    welcomeImportTesto: 'Import a JSON backup file and restore an existing record.',
 
     welcomeImportBtn: 'Import backup',
 
     welcomeNuovoTitolo: 'Start from scratch',
 
-    welcomeNuovoTesto: 'Set up the register by entering the data controller’s details.',
+    welcomeNuovoTesto: 'Set up the record by entering the controller’s details.',
 
     welcomeNuovoBtn: 'Start',
 
-    welcomeNota: 'To start from scratch you need at least: controller name, controller seat (city and country), email address and register language.',
+    welcomeNota: 'To start from scratch you need at least: controller name, controller\u2019s registered office (city and country), email address and language of the record.',
 
-    onbTitolo: 'Set up your register',
-    onbSottotitolo: 'Enter the data controller\u2019s details and, if designated, those of the representative in the Union and of the Data Protection Officer (DPO). These details form the header of your Article 30 GDPR register. Everything stays on your device: it never leaves the browser.',
-    onbSezioneTitolare: 'Data controller',
+    onbTitolo: 'Set up your record',
+    onbSottotitolo: 'Enter the controller\u2019s details and, if designated, those of the representative in the Union and of the data protection officer (DPO). These details form the header of your record of processing activities under Article 30 GDPR. Everything stays on your device: it never leaves the browser.',
+    onbSezioneTitolare: 'Controller',
     onbSezioneIndirizzo: 'Address',
     onbSezioneContatti: 'Contacts',
-    onbSezioneDpo: 'Data Protection Officer (DPO)',
-    onbSezioneRegistro: 'Register',
+    onbSezioneDpo: 'Data protection officer (DPO)',
+    onbSezioneRegistro: 'Record',
     lblDenominazione: 'Name',
     lblFormaGiuridica: 'Legal form',
     lblCodiceFiscale: 'Tax code',
@@ -110,12 +110,12 @@ export default {
     lblDpoNominato: 'A DPO has been designated',
     lblDpoNome: 'DPO name',
     lblDpoEmail: 'DPO email', lblDpoPec: 'DPO certified email (PEC)',
-    lblLingueRegistro: 'Register languages',
+    lblLingueRegistro: 'Languages of the record',
     lblLinguaPrincipale: 'Primary language',
     lblDataCreazione: 'Creation date',
-    hintLingueRegistro: 'Choose which languages to draft the register in. Enable one or both; the primary language is used by default.',
-    erroreNessunaLingua: 'Select at least one language for the register.',
-    onbObbligatorio: '* Required to save: name, city, country, email and at least one register language.',
+    hintLingueRegistro: 'Choose which languages to draft the record in. Enable one or both; the primary language is used by default.',
+    erroreNessunaLingua: 'Select at least one language for the record.',
+    onbObbligatorio: '* Required to save: name, city, country, email and at least one language of the record.',
     erroreEmail: 'Enter a valid email address.',
     onbErrore: 'An error occurred while saving. Please try again.',
     btnSalva: 'Save and continue',
@@ -123,7 +123,7 @@ export default {
     listaTitolo: 'Record of processing activities',
     listaModificaTitolare: 'Edit controller details',
     listaVuotaTitolo: 'No processing activities yet',
-    listaVuotaTesto: 'Your register is empty. Add your first activity starting from a template.',
+    listaVuotaTesto: 'Your record is empty. Add your first activity starting from a template.',
     btnAggiungiTrattamento: 'Add activity',
     listaFinalita: 'Purposes',
     listaBaseGiuridica: 'Legal basis',
@@ -158,7 +158,7 @@ export default {
     nessunRisultatoTitolo: 'No results',
     nessunRisultatoTesto: 'No activity matches your search. Try different terms.',
     btnPulisci: 'Clear',
-    filtroUnitaLabel: 'Filter by organizational unit',
+    filtroUnitaLabel: 'Filter by organisational unit',
     filtroUnitaTutte: 'All units',
     tdTitolo: 'Controller details',
     tdTitoloResponsabile: 'Processor details',
@@ -176,14 +176,14 @@ export default {
     tdDpoNome: 'DPO',
     tdDpoEmail: 'DPO email',
     tdDpoPec: 'DPO certified email (PEC)',
-    estrattoTitolo: 'Extract from the Record of Processing Activities',
+    estrattoTitolo: 'Extract from the record of processing activities',
     estrattoUnita: 'Unit',
     sennaNome: '(untitled)',
     mancaEN: 'Missing EN',
     mancaIT: 'Missing IT',
 
     catalogoTitolo: 'Choose a template',
-    catalogoSottotitolo: 'Pick a model to start from: it will be added to your register and you can customise it.',
+    catalogoSottotitolo: 'Pick a model to start from: it will be added to your record and you can customise it.',
     catalogoDisclaimer: 'Templates are carefully drafted starting points, but must be adapted to your context and verified. They do not constitute legal advice.',
     catalogoCercaPlaceholder: 'Search a template\u2026',
     catalogoCercaAria: 'Search templates',
@@ -192,7 +192,7 @@ export default {
     catalogoNessunRisultato: 'No template matches your search.',
     btnCrea: 'Add',
     btnChiudi: 'Close',
-    dettaglioTornaLista: 'Back to the register',
+    dettaglioTornaLista: 'Back to the record',
     dettaglioModifica: 'Edit',
     dettaglioElimina: 'Delete',
     provCreato: 'Created on {data}',
@@ -209,12 +209,12 @@ export default {
     azioniReset: 'Erase all data',
     resetConfermaTitolo: 'Erase all data?',
     resetConfermaTesto: 'You are about to delete all data stored in this browser: settings, processing activities and the activity log. This action cannot be undone.',
-    resetConfermaNota: 'Before proceeding, we recommend downloading a JSON backup so you can restore the register later.',
+    resetConfermaNota: 'Before proceeding, we recommend downloading a JSON backup so you can restore the record later.',
     resetScaricaBackup: 'Download backup',
     resetAnnulla: 'Cancel',
     resetConferma: 'Erase all data',
-    eliminaConfermaTesto: 'You are about to permanently delete this processing activity from the register. This action cannot be undone. The deletion is recorded in the activity log (audit).',
-    eliminaConfermaNota: 'For an Article 30 Record, consider keeping ceased activities rather than deleting them.',
+    eliminaConfermaTesto: 'You are about to permanently delete this processing activity from the record. This action cannot be undone. The deletion is recorded in the activity log (audit).',
+    eliminaConfermaNota: 'For an Article 30 record, consider keeping ceased activities rather than deleting them.',
     eliminaConferma: 'Delete permanently',
     eliminaAnnulla: 'Cancel',
     eliminaFatto: 'Activity deleted',
@@ -223,7 +223,7 @@ export default {
     editorSalva: 'Save',
     editorAnnulla: 'Cancel',
     editorErroreSalva: 'An error occurred while saving. Please try again.',
-    editorNomeMancante: 'The name is required in the register\u2019s primary language.',
+    editorNomeMancante: 'The name is required in the primary language of the record.',
     editorAggiungiVoce: 'Add item',
     editorAggiungiElemento: 'Add entry',
     editorRimuovi: 'Remove',
@@ -247,12 +247,12 @@ export default {
     restoreSuccesso: 'Restore completed',
     restoreErroreFile: 'The selected file is not a valid ropa30 backup',
     restoreErroreRipristino: 'An error occurred during the restore. Your data was not modified.',
-    printTitoloRegistro: 'Records of processing activities',
+    printTitoloRegistro: 'Record of processing activities',
     printSuffissoTitolare: ' — Controller (Art. 30(1))',
     printSuffissoResponsabile: ' — Processor (Art. 30(2))',
     printGeneratoIl: 'Generated on',
-    exportRegistro: 'Export register',
-    exportTitolo: 'Export the register',
+    exportRegistro: 'Export record',
+    exportTitolo: 'Export the record',
     exportSottotitolo: 'Choose the document format to generate.',
     exportPdf: 'PDF',
     exportPdfDesc: 'For printing, retention and submission.',
@@ -264,7 +264,7 @@ export default {
     exportDocumentoDesc: 'Structured document, convertible to Word and PDF, with a completeness check.',
     exportChiudi: 'Close',
     exportFatto: 'Export completed',
-    exportErrore: 'Error while exporting the register'
+    exportErrore: 'Error while exporting the record'
   },
 
   enums: {
@@ -367,7 +367,7 @@ export default {
       c: '(c) systematic monitoring of a publicly accessible area on a large scale'
     }
   },
-  // ---- Markdown document of the register (exporters/documento-md.js) ----
+  // ---- Markdown document of the record (exporters/documento-md.js) ----
   // The keys of the "ropa30" metadata block are language-neutral identifiers
   // (public/schema/v1/document-metadata.schema.json); "commenti" holds their
   // labels, written as YAML comments. '_titolo' labels an object key itself.
@@ -415,7 +415,7 @@ export default {
     campiOrganizzazione: {
       denominazione: 'Name',
       indirizzo: 'Registered office (city and country)',
-      email: 'E-mail address',
+      email: 'Email address',
       rappresentante: 'Representative in the Union (Art. 27)',
       dpo: 'Data protection officer'
     },
@@ -467,7 +467,7 @@ export default {
       descrizione: 'Description',
       tipoRegistro: 'Record type',
       dataInizioTrattamento: 'Processing start date',
-      unitaOrganizzativa: 'Organizational units',
+      unitaOrganizzativa: 'Organisational units',
       uoUnita: 'Unit / Office',
       codiceUtente: 'Internal code',
 
@@ -633,7 +633,7 @@ export default {
   guidaOrg: {
     titolare: 'State the organisation keeping the record: the controller or, in the processor\u2019s record, the processor itself. Its name and contact details are mandatory content of the record (Art. 30(1)(a); 30(2)(a)). Legal form, tax code and VAT number are optional, but they identify the organisation unambiguously.',
     indirizzo: 'The address of the registered office is part of the organisation\u2019s contact details. ROPA30 requires at least the city and the country.',
-    contatti: 'The e-mail address is the minimum contact detail required by ROPA30 for data protection matters; certified e-mail (PEC) is useful for communications with legal value. The website is optional.',
+    contatti: 'The email address is the minimum contact detail required by ROPA30 for data protection matters; certified email (PEC) is useful for communications with legal value. The website is optional.',
     rappresentante: 'Fill in only if the organisation is not established in the European Union but offers goods or services there, or monitors the behaviour of persons in the Union: in that case it must designate a representative in the Union in writing (Art. 27), subject to the exceptions in paragraph 2. The representative\u2019s name and contact details must be included in the record (Art. 30(1)(a); 30(2)(a)).',
     dpo: 'State whether a data protection officer has been designated. Designation is mandatory for public authorities and bodies and for organisations whose core activities consist of regular and systematic monitoring of data subjects on a large scale, or of large-scale processing of special categories of data or of data relating to criminal convictions and offences (Art. 37(1)). If designated, the DPO\u2019s name and contact details must be included in the record (Art. 30(1)(a); 30(2)(a)).',
     registro: 'Choose the languages in which to keep the record: one or both. With two languages, the editor shows each text in Italian and English; the primary language is the reference language of the record. Exports use the interface language.',
