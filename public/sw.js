@@ -20,26 +20,33 @@
  * network-first strategy guarantees fresh files whenever the user is online.
  */
 
-const CACHE_NAME = 'ropa30-v2';
+const CACHE_NAME = 'ropa30-v3';
 
 // Core assets to precache for the first offline visit. Relative paths
 // (scope-friendly: works at site root or in a subdirectory). Keep in sync
-// with index.html and the module import graph.
+// with index.html and the module import graph: tests/sw-precache.test.mjs
+// checks both.
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/ropa30.css',
+  // Images shown in the page
+  './og-image.jpg',
   // App + modules
   './js/app.js',
   './js/db.js',
   './js/schema.js',
   './js/detail.js',
   './js/editor.js',
+  './js/obbligo.js',
+  './js/completezza.js',
+  './js/crypto/backup-crypto.js',
   './js/exporters/backup.js',
   './js/exporters/registro-common.js',
   './js/exporters/xlsx.js',
   './js/exporters/ods.js',
+  './js/exporters/documento-md.js',
   './js/importers/restore.js',
   './js/importers/validate.js',
   // Vendored libraries
@@ -53,6 +60,7 @@ const PRECACHE = [
   // Icons
   './icons/favicon.png',
   './icons/nicfab-logo.png',
+  './icons/logo-ropa30-negativo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
