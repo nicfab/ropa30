@@ -8,7 +8,8 @@ abstract: >-
   (EU) 2016/679 (GDPR), both the controller's record (Art. 30(1)) and the
   processor's record (Art. 30(2)). It provides a bilingual (Italian/English)
   library of pre-filled templates for common processing activities and
-  exports records to XLSX, ODS and PDF. It has no backend and makes no
+  exports records to XLSX, ODS, PDF and Markdown, with a completeness check
+  against Article 30. It has no backend and makes no
   external connections: all data is stored locally in the user's browser.
   It is released under AGPL-3.0-or-later with additional terms under
   Section 7 of the licence (see ADDITIONAL-TERMS.md).

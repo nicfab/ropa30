@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-19
+
 ### Added
 - Export of the record as a Markdown document: a structured document, readable
   as plain text and convertible to Word and PDF (for example with Pandoc), with
@@ -343,6 +345,7 @@ First public release.
 - Contributing guidelines.
 - Security policy.
 
+[1.8.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.8.0
 [1.7.1]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.1
 [1.7.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.0
 [1.6.1]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.6.1
