@@ -5,28 +5,39 @@ repository root, on `main`, with a clean working tree.
 
 ## 1. Before the release
 
-- [ ] All changes are committed, tested in the browser and pushed to `origin`
-      (Codeberg). Codeberg pushes `main` and the tags to the GitHub mirror as
-      soon as they arrive (push mirror with "Sync when commits are pushed");
-      `git push github main` remains a harmless fallback.
-- [ ] The release is deployed and verified on https://ropa30.eu (`./deploy.sh`).
+- [ ] All changes are committed and tested in the browser (`npm test` green).
+- [ ] If the text of a template changed, substantively or editorially, it was
+      updated in `public/data/templates.json`: `version` bumped, `modified` set
+      to the date of the change and a `changelog` entry added with that date
+      and bilingual `notes` (for an editorial change, the notes end with "No
+      substantive change."). Every change creates a new version, so that a
+      version identifies a single text and the provenance of processing
+      activities (`sourceTemplateVersion`) stays exact. Substantive changes are
+      legally reviewed.
 - [ ] Choose the version number following [SemVer](https://semver.org/):
       MAJOR for incompatible changes, MINOR for new compatible features,
       PATCH for fixes.
 - [ ] Set the version: `APP_VERSION` in `public/js/schema.js` and
       `npm version X.Y.Z --no-git-tag-version` (package.json and
       package-lock.json).
-- [ ] If a template changed substantively (legally reviewed change), update it
-      in `public/data/templates.json`: bump `version`, set `modified`, and add
-      a `changelog` entry with bilingual `notes`. Editorial fixes only update
-      `modified`.
+- [ ] If precached files changed, bump `CACHE_NAME` in `public/sw.js`: the new
+      service worker caches the whole set again, so that the offline copy is
+      consistent.
 
-## 2. CHANGELOG
+## 2. CHANGELOG, push and deploy
 
-- [ ] Move the entries from `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`.
+- [ ] Move the entries from `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`,
+      leaving an empty `## [Unreleased]` at the top.
 - [ ] Add the link reference at the bottom:
       `[X.Y.Z]: https://codeberg.org/nicfab/ropa30/releases/tag/vX.Y.Z`
-- [ ] Commit and push: `docs(changelog): release X.Y.Z`.
+- [ ] Commit the version and the CHANGELOG together:
+      `docs(changelog): release X.Y.Z`.
+- [ ] Push to `origin` (Codeberg). Codeberg pushes `main` and the tags to the
+      GitHub mirror as soon as they arrive (push mirror with "Sync when commits
+      are pushed"); `git push github main` remains a harmless fallback.
+- [ ] Deploy and verify on https://ropa30.eu (`./deploy.sh`): the site serves
+      the new version
+      (`curl -s https://ropa30.eu/js/schema.js | grep APP_VERSION`).
 
 ## 3. Annotated tag
 
