@@ -1,8 +1,8 @@
-# ROPA30 data specification — version 1.1
+# ROPA30 data specification — version 1.2
 
 Machine-readable description of the data handled by [ROPA30](https://ropa30.eu), the local-first application for the record of processing activities under Article 30 of the GDPR (Regulation (EU) 2016/679).
 
-**Status: stable, version 1.1 (`1.1.0`).** Changes follow the compatibility rules below. The earlier draft remains available under [`v0`](../v0/README.md) and is no longer updated.
+**Status: stable, version 1.2 (`1.2.0`).** Changes follow the compatibility rules below. The earlier draft remains available under [`v0`](../v0/README.md) and is no longer updated.
 
 The specification describes the data as ROPA30 actually stores and exports it. Its purposes are:
 
@@ -23,6 +23,7 @@ All schemas follow [JSON Schema 2020-12](https://json-schema.org/draft/2020-12/s
 | `backup.schema.json` | Plain backup file |
 | `backup-encrypted.schema.json` | Password-encrypted backup file (PBKDF2-SHA-256 and AES-256-GCM) |
 | `template-catalog.schema.json` | Template catalogue (`public/data/templates.json`) |
+| `document-metadata.schema.json` | Metadata block of a register exported as a Markdown document |
 
 ## Versions
 
@@ -30,11 +31,13 @@ Three version numbers evolve independently:
 
 | Version | Current value | Where it appears |
 |---|---|---|
-| Specification | `1.1.0` | `x-spec-version` in every schema |
+| Specification | `1.2.0` | `x-spec-version` in every schema |
 | Data model | `5` | `schemaVersion` in settings and processing activities |
 | Backup format | `1` | `_meta.exportFormatVersion` in backups |
 
-Version 1.1 describes data model 5 and backup format 1. Compared with version 1.0, it adds optional fields for the indicative assessment of the obligation to keep the record under Art. 30(5): `obbligoRegistro` and `dpo.baseDesignazione` in the settings, `obbligoRegistrazione` in each processing activity. Data valid under version 1.0 remains valid. Backups produced by earlier versions with an older data model are migrated by the application when restored, and are outside the scope of these schemas.
+Version 1.2 describes data model 5 and backup format 1. Compared with version 1.1, it adds the schema of the metadata block of registers exported as Markdown documents (`document-metadata.schema.json`); the other schemas are unchanged, and data valid under versions 1.0 and 1.1 remains valid.
+
+Version 1.1 added, compared with version 1.0, optional fields for the indicative assessment of the obligation to keep the record under Art. 30(5): `obbligoRegistro` and `dpo.baseDesignazione` in the settings, `obbligoRegistrazione` in each processing activity. Data valid under version 1.0 remains valid. Backups produced by earlier versions with an older data model are migrated by the application when restored, and are outside the scope of these schemas.
 
 ## Compatibility
 
@@ -95,11 +98,32 @@ The mapping is informative and does not constitute legal advice. The controller 
 
 - the data model version;
 - fields required by the user interface (`requiredInUI`);
-- fields that are reserved or not yet editable.
+- fields that are reserved or not yet editable;
+- the version of the Markdown document format (`documentFormatVersion`).
 
 ### `x-spec-version`
 
 `x-spec-version` gives the version of the specification.
+
+## Exported Markdown documents
+
+ROPA30 can export a register as a Markdown document (CommonMark with GitHub Flavored Markdown tables), encoded in UTF-8 with LF line endings. The document opens with a YAML front matter that contains:
+
+- the standard keys used by document tools such as Pandoc (`title`, `subtitle`, `author`, `date`, `lang`, `keywords`), whose values are in the language of the document;
+- the `ropa30` block, described by `document-metadata.schema.json`, whose keys are language-neutral identifiers. Each key is followed by a comment with its label in the language of the document.
+
+The body contains the same information as the other exports and a completeness check based on the `x-gdpr` mapping. The check is informative and does not constitute legal advice.
+
+### Integrity fingerprint
+
+`improntaSha256` is the SHA-256 of the text that follows the closing `---` line of the front matter. Any change made after the export makes it no longer match. To verify a document:
+
+```sh
+awk 'f; /^---$/ && ++n == 2 { f = 1 }' register.md | shasum -a 256   # macOS
+awk 'f; /^---$/ && ++n == 2 { f = 1 }' register.md | sha256sum       # Linux
+```
+
+The result must be equal to the value of `improntaSha256`.
 
 ## Validation
 

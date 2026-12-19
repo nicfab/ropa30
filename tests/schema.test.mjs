@@ -4,7 +4,7 @@
  * Copyright (C) 2026 Nicola Fabiano
  * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
- * Tests of the data specification (public/schema/v1/*.schema.json), version 1.1;
+ * Tests of the data specification (public/schema/v1/*.schema.json), version 1.2;
  * every rule of the superseded draft 0.2 (public/schema/v0) is kept unchanged.
  *
  *   node tests/schema.test.mjs                  run all checks
@@ -35,7 +35,7 @@ const addFormats = addFormatsModule.default ?? addFormatsModule;
 const SCHEMA_DIR = new URL('../public/schema/v1/', import.meta.url);
 const TEMPLATES = new URL('../public/data/templates.json', import.meta.url);
 const BASE = 'https://ropa30.eu/schema/v1/';
-const SPEC_VERSION = '1.1.0';
+const SPEC_VERSION = '1.2.0';
 
 // ---------------------------------------------------------------------------
 // Setup
@@ -284,7 +284,7 @@ for (const file of extra) {
 // ---------------------------------------------------------------------------
 // Every rule of v0 is kept unchanged in v1 (so data valid under draft 0.2 and
 // under version 1.0 remains valid); v1 may only add optional properties and
-// new definitions (minor versions, see the compatibility rules).
+// new definitions or new schema files (minor versions, see the compatibility rules).
 console.log('8. Version 1.x extends draft 0.2 (v0) compatibly');
 function estende(a, b, path, errori) {
   if (Array.isArray(a)) {
@@ -307,8 +307,9 @@ function estende(a, b, path, errori) {
 {
   const V0 = new URL('../public/schema/v0/', import.meta.url);
   const f0 = readdirSync(V0).filter((f) => f.endsWith('.schema.json')).sort();
-  check('same schema files in v0 and v1', JSON.stringify(f0) === JSON.stringify(files), f0.join(', '));
-  for (const f of files) {
+  const mancanti = f0.filter((f) => !files.includes(f));
+  check('every v0 schema file is kept in v1', mancanti.length === 0, mancanti.join(', '));
+  for (const f of f0) {
     const s0 = JSON.parse(readFileSync(new URL(f, V0), 'utf8'));
     check(`${f}: v0 frozen at 0.2.0-draft`, s0['x-spec-version'] === '0.2.0-draft'
       && s0.$id === 'https://ropa30.eu/schema/v0/' + f);

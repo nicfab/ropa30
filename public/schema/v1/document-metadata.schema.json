@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ropa30.eu/schema/v1/document-metadata.schema.json",
+  "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
+  "title": "ROPA30 - metadata of an exported document",
+  "description": "Metadata block (key \"ropa30\") in the YAML front matter of a register exported by ROPA30 as a Markdown document. Keys are language-neutral identifiers and do not depend on the language of the document; human-readable labels are supplied by the application in the language of the document. Added in specification 1.2.",
+  "x-spec-version": "1.2.0",
+  "x-ropa30": {
+    "documentFormatVersion": "1.0.0"
+  },
+  "type": "object",
+  "properties": {
+    "specifica": {
+      "const": "https://ropa30.eu/schema/v1/document-metadata.schema.json",
+      "description": "Identifier of the schema the block conforms to."
+    },
+    "versioneSpecifica": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of the specification."
+    },
+    "formatoDocumento": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of the document format (Semantic Versioning)."
+    },
+    "tipoRegistro": {
+      "$ref": "common.schema.json#/$defs/registerType"
+    },
+    "lingua": {
+      "$ref": "common.schema.json#/$defs/language",
+      "description": "Language of the document."
+    },
+    "numeroAttivita": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of processing activities included."
+    },
+    "estratto": {
+      "description": "Scope of the document: the full record, or an extract by organisational unit and/or by the result of the Art. 30(5) assessment.",
+      "type": "object",
+      "properties": {
+        "attivo": {
+          "type": "boolean",
+          "description": "Whether the document is an extract."
+        },
+        "unitaOrganizzativa": {
+          "type": "string",
+          "description": "Name of the organisational unit, in the language of the document; empty if not filtered."
+        },
+        "filtroObbligo": {
+          "type": "string",
+          "oneOf": [
+            { "const": "", "description": "Not filtered." },
+            { "const": "obbligatori", "description": "Activities whose recording is required, also as a precaution (Art. 30(5))." },
+            { "const": "volontari", "description": "Activities recorded voluntarily (Art. 30(5))." }
+          ]
+        }
+      },
+      "required": [
+        "attivo",
+        "unitaOrganizzativa",
+        "filtroObbligo"
+      ],
+      "additionalProperties": false
+    },
+    "generatoIl": {
+      "$ref": "common.schema.json#/$defs/dateTime",
+      "description": "Date and time of generation, with time zone offset."
+    },
+    "versioneApplicazione": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of ROPA30 that produced the document."
+    },
+    "versioneModelloDati": {
+      "const": 5,
+      "description": "Data model version of the exported records."
+    },
+    "completezza": {
+      "description": "Summary of the completeness check, based on the x-gdpr mapping of this specification. Informative; it does not constitute legal advice.",
+      "type": "object",
+      "properties": {
+        "attivitaDaCompletare": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Activities with at least one empty field mapped as mandatory, or with an incomplete entry."
+        },
+        "attivitaDaVerificare": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Activities with at least one empty field mapped as where-possible, or with an entry to be verified."
+        },
+        "traduzioniMancanti": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Fields empty in the language of the document but filled in the other language."
+        }
+      },
+      "required": [
+        "attivitaDaCompletare",
+        "attivitaDaVerificare",
+        "traduzioniMancanti"
+      ],
+      "additionalProperties": false
+    },
+    "improntaSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 (FIPS 180-4), in lowercase hexadecimal, of the UTF-8 text that follows the closing line of the front matter, with LF line endings."
+    }
+  },
+  "required": [
+    "specifica",
+    "versioneSpecifica",
+    "formatoDocumento",
+    "tipoRegistro",
+    "lingua",
+    "numeroAttivita",
+    "estratto",
+    "generatoIl",
+    "versioneApplicazione",
+    "versioneModelloDati",
+    "completezza",
+    "improntaSha256"
+  ],
+  "additionalProperties": false
+}

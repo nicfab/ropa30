@@ -4,7 +4,7 @@
   "$comment": "ROPA30 data specification. SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) Nicola Fabiano.",
   "title": "ROPA30 - register settings",
   "description": "Settings of the register: the organisation keeping it, its representative, the data protection officer and the register languages. In the controller's record the organisation is the controller; in the processor's record it is the processor. Joint controllers are recorded per processing activity. Empty values are valid (e.g. before onboarding is completed).",
-  "x-spec-version": "1.1.0",
+  "x-spec-version": "1.2.0",
   "x-ropa30": {
     "dataModelVersion": 5
   },
