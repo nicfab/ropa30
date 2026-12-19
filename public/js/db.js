@@ -695,14 +695,12 @@ export async function listAvailableTemplates() {
 
 // Bilingual factory: deep-merge the (bilingual) preset onto the default,
 // then defensively normalize the canonical bilingual shapes. No flattening.
-export async function createProcessingActivityFromTemplate(templateId, tipoRegistro = TIPO_REGISTRO.TITOLARE) {
-  const catalog = await listAvailableTemplates();
-  const template = catalog.templates.find((t) => t.templateId === templateId);
-  if (!template) {
-    throw new Error(`Template not found: "${templateId}".`);
-  }
-  const base = createDefaultProcessingActivity({ id: newUUID() });
-  const merged = deepMerge(base, template.preset || {});
+// Pure part (no database, no network), exported for the tests: the record
+// that a template produces, with its provenance. The preset is copied first,
+// so that the normalisation never changes the cached catalogue.
+export function processingActivityFromTemplate(template, { id, tipoRegistro = TIPO_REGISTRO.TITOLARE, catalogVersion } = {}) {
+  const base = createDefaultProcessingActivity({ id });
+  const merged = deepMerge(base, JSON.parse(JSON.stringify(template.preset || {})));
   normalizeBilingualShapes(merged);
 
   merged.sourceTemplateId = template.templateId;
@@ -710,13 +708,26 @@ export async function createProcessingActivityFromTemplate(templateId, tipoRegis
   // for catalogs without per-template versioning).
   merged.sourceTemplateVersion = typeof template.version === 'number'
     ? template.version
-    : (typeof catalog.version === 'number' ? catalog.version : null);
+    : (typeof catalogVersion === 'number' ? catalogVersion : null);
   merged.sourceTemplateLanguage = '';
   merged.id = base.id;
   merged.tenantId = DEFAULT_TENANT_ID;
   merged.tipoRegistro = tipoRegistro;
   merged.schemaVersion = SCHEMA_VERSION;
   merged.metadata = base.metadata;
+  return merged;
+}
+
+// Catalogue lookup, storage and audit around the pure factory.
+export async function createProcessingActivityFromTemplate(templateId, tipoRegistro = TIPO_REGISTRO.TITOLARE) {
+  const catalog = await listAvailableTemplates();
+  const template = catalog.templates.find((t) => t.templateId === templateId);
+  if (!template) {
+    throw new Error(`Template not found: "${templateId}".`);
+  }
+  const merged = processingActivityFromTemplate(template, {
+    id: newUUID(), tipoRegistro, catalogVersion: catalog.version
+  });
 
   await db.processingActivities.add(merged);
   await logAudit({

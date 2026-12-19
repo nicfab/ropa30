@@ -5,7 +5,8 @@
  * Additional terms under Section 7 of the AGPL-3.0 apply: see ADDITIONAL-TERMS.md
  *
  * Tests of the data-model migrations in public/js/db.js (v4 -> v5 and the
- * idempotence of the chain), without a browser: Dexie is replaced by a stub
+ * idempotence of the chain) and of the template factory (the record produced
+ * by every template of the catalogue), without a browser: Dexie is replaced by a stub
  * that only accepts the schema declarations, and every migrated record is
  * validated against the data specification (public/schema/v1).
  *
@@ -21,7 +22,7 @@ const chain = new Proxy(function () {}, { get: () => chain, apply: () => chain, 
 globalThis.window = { Dexie: chain };
 
 const S = await import('../public/js/schema.js');
-const { migrateProcessingActivity, migrateSettings, normalizeBilingualShapes } = await import('../public/js/db.js');
+const { migrateProcessingActivity, migrateSettings, normalizeBilingualShapes, processingActivityFromTemplate } = await import('../public/js/db.js');
 
 const Ajv2020 = Ajv2020Module.default ?? Ajv2020Module;
 const addFormats = addFormatsModule.default ?? addFormatsModule;
@@ -100,6 +101,49 @@ console.log('3. Template factory normalisation');
 const merged = normalizeBilingualShapes({ nome: 'x', titolariPerContoDelQuale: [{ denominazione: 'A', ruolo: 'r' }] });
 check('normalisation adds contitolari', Array.isArray(merged.contitolari) && merged.contitolari.length === 0);
 check('normalisation gives v5 entries', merged.titolariPerContoDelQuale[0].contatti === 'r' && 'dpo' in merged.titolariPerContoDelQuale[0]);
+
+console.log('4. Template factory: the record produced by every template');
+const catalogo = JSON.parse(readFileSync(new URL('../public/data/templates.json', import.meta.url), 'utf8'));
+const tipi = Object.values(S.TIPO_REGISTRO);
+check(`catalogue loaded: ${catalogo.templates.length} templates; types of record: ${tipi.join(', ')}`,
+  catalogo.templates.length > 0 && tipi.length >= 2);
+const nonValidi = [];
+const provenienzaErrata = [];
+const tecniciErrati = [];
+const modelliModificati = [];
+let prodotti = 0;
+for (const t of catalogo.templates) {
+  const prima = JSON.stringify(t);
+  for (const tipo of tipi) {
+    const id = globalThis.crypto.randomUUID();
+    const r = processingActivityFromTemplate(t, { id, tipoRegistro: tipo, catalogVersion: catalogo.version });
+    prodotti++;
+    if (!PA(r)) nonValidi.push(`${t.templateId}/${tipo}: ${errs(PA)}`);
+    if (r.sourceTemplateId !== t.templateId || r.sourceTemplateVersion !== t.version || r.sourceTemplateLanguage !== '') {
+      provenienzaErrata.push(`${t.templateId}/${tipo}`);
+    }
+    if (r.id !== id || r.tipoRegistro !== tipo || r.schemaVersion !== S.SCHEMA_VERSION || r.tenantId !== S.DEFAULT_TENANT_ID) {
+      tecniciErrati.push(`${t.templateId}/${tipo}`);
+    }
+  }
+  if (JSON.stringify(t) !== prima) modelliModificati.push(t.templateId);
+}
+check(`every record is valid against the data specification (${prodotti} records)`,
+  nonValidi.length === 0, nonValidi.slice(0, 5).join('\n       '));
+check('provenance: template id and version, no source language',
+  provenienzaErrata.length === 0, provenienzaErrata.slice(0, 10).join(', '));
+check('technical fields: id, type of record, data model, tenant',
+  tecniciErrati.length === 0, tecniciErrati.slice(0, 10).join(', '));
+check('the catalogue is not modified by the factory',
+  modelliModificati.length === 0, modelliModificati.slice(0, 10).join(', '));
+const senzaVersione = clone(catalogo.templates[0]);
+delete senzaVersione.version;
+check('provenance falls back to the catalogue version',
+  processingActivityFromTemplate(senzaVersione, { id: 'x', catalogVersion: catalogo.version }).sourceTemplateVersion === catalogo.version);
+check('provenance is null without any version',
+  processingActivityFromTemplate(senzaVersione, { id: 'x' }).sourceTemplateVersion === null);
+check('default type of record: controller',
+  processingActivityFromTemplate(catalogo.templates[0], { id: 'x' }).tipoRegistro === S.TIPO_REGISTRO.TITOLARE);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
