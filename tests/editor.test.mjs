@@ -8,7 +8,8 @@
  * Art. 30(1)(a) (joint controllers) and Art. 30(2)(a) (controllers on whose
  * behalf the processor acts): visibility by type of record, adding rows,
  * writing back to the record (validated against the data specification) and
- * the detail view used by the PDF/XLSX/ODS exports.
+ * the detail view used by the PDF/XLSX/ODS exports; the interface language
+ * change in the editor (values and state kept, for every template).
  *
  *   node tests/editor.test.mjs
  */
@@ -16,11 +17,15 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import Ajv2020Module from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
+import { isDeepStrictEqual } from 'node:util';
+// Dexie stub (shared): evaluated before db.js, which reads window.Dexie.
+import './dexie-stub.mjs';
 
 import localeIt from '../public/locales/it.js';
 import localeEn from '../public/locales/en.js';
-import { createDefaultProcessingActivity } from '../public/js/schema.js';
-import { buildEditModel, applyEditModel, nuovaRigaGruppo, nuovaVoceLista, aggiornaVisibilita, trovaPerIdGuida, numeraVoci } from '../public/js/editor.js';
+import { createDefaultProcessingActivity, TIPO_REGISTRO } from '../public/js/schema.js';
+import { buildEditModel, applyEditModel, nuovaRigaGruppo, nuovaVoceLista, aggiornaVisibilita, trovaPerIdGuida, numeraVoci, rilocalizzaEditModel } from '../public/js/editor.js';
+import { processingActivityFromTemplate } from '../public/js/db.js';
 import { buildDettaglio } from '../public/js/detail.js';
 
 const Ajv2020 = Ajv2020Module.default ?? Ajv2020Module;
@@ -181,6 +186,83 @@ for (const [lang, loc] of [['it', localeIt], ['en', localeEn]]) {
   const ct6 = gruppi.find((c) => c.chiave === 'contitolari');
   ct6.righe.push(nuovaRigaGruppo('contitolari', { detail: loc.detail, enums: loc.enums, guida: loc.guida })); numeraVoci(ct6, az);
   check(`new group rows are named (${lang})`, ct6.righe.every((r, i) => r.ariaGruppo.endsWith(', ' + (i + 1))));
+}
+
+console.log('7. Interface language change in the editor');
+{
+  const catalogo = JSON.parse(readFileSync(new URL('../public/data/templates.json', import.meta.url), 'utf8'));
+  const depsLingua = (l, lingua, regime) => ({ lingue: ['it', 'en'], detail: l.detail, enums: l.enums, guida: l.guida,
+    azioni: { aggiungiVoce: 'add item ' + lingua, aggiungiElemento: 'add entry ' + lingua, rimuovi: 'remove ' + lingua },
+    regime, noteObbligo: (l.obbligo && l.obbligo.note) || {} });
+  // Labels and structure without the state of the interface (idGuida is renumbered).
+  const STATO = new Set(['aperta', 'guidaAperta', 'idGuida']);
+  const firma = (m) => JSON.stringify(m, (k, v) => (STATO.has(k) ? undefined : v));
+  const stato = (m) => JSON.stringify(m.sezioni.map((s) => [s.aperta, s.campi.map((c) => [c.guidaAperta,
+    (c.figli || []).map((f) => f.guidaAperta), (c.righe || []).map((r) => r.campi.map((sc) => sc.guidaAperta))])]));
+  // Unsaved changes of every kind, and a state of the interface that is not the default one.
+  function modifica(m, l) {
+    const campi = m.sezioni.flatMap((s) => s.campi);
+    const testo = campi.find((c) => c.isTestoBil);
+    if (testo) { testo.valIt += ' [modificato]'; testo.valEn += ' [changed]'; }
+    const lista = campi.find((c) => c.isListaBil);
+    if (lista) { lista.voci.push(nuovaVoceLista()); lista.voci.push({ valIt: 'voce nuova', valEn: 'new item' }); }
+    const gruppo = campi.find((c) => c.isGruppi && c.gruppoTipo);
+    if (gruppo) gruppo.righe.push(nuovaRigaGruppo(gruppo.gruppoTipo, { detail: l.detail, enums: l.enums, guida: l.guida }));
+    const multi = campi.find((c) => c.tipo === 'enumN' && c.opzioni.length);
+    if (multi) multi.opzioni[0].sel = !multi.opzioni[0].sel;
+    const interruttore = campi.find((c) => c.tipo === 'bool');
+    if (interruttore) interruttore.val = !interruttore.val;
+    m.sezioni.forEach((s, i) => { s.aperta = (i % 2 === 1); });
+    const conGuida = campi.find((c) => c.haGuida);
+    if (conGuida) conGuida.guidaAperta = true;
+    const inRiga = (gruppo && gruppo.righe[0]) ? gruppo.righe[0].campi.find((sc) => sc.haGuida) : null;
+    if (inRiga) inRiga.guidaAperta = true;
+  }
+  const nonRicostruiti = [];
+  const valoriDiversi = [];
+  const etichetteErrate = [];
+  const statoPerso = [];
+  const baseModificata = [];
+  const ritornoDiverso = [];
+  let casi = 0;
+  for (const t of catalogo.templates) {
+    for (const tipo of Object.values(TIPO_REGISTRO)) {
+      for (const regime of ['vigente', 'omnibus4']) {
+        casi++;
+        const caso = `${t.templateId}/${tipo}/${regime}`;
+        const rec = processingActivityFromTemplate(t, { id: 'pa-' + t.templateId, tipoRegistro: tipo, catalogVersion: catalogo.version });
+        const base = JSON.stringify(rec);
+        const mIt = buildEditModel(clone(rec), depsLingua(localeIt, 'it', regime));
+        modifica(mIt, localeIt);
+        const atteso = applyEditModel(clone(rec), mIt);
+        const statoIt = stato(mIt);
+        const mEn = rilocalizzaEditModel(mIt, rec, depsLingua(localeEn, 'en', regime));
+        if (mEn === mIt) { nonRicostruiti.push(caso); continue; }
+        if (!isDeepStrictEqual(applyEditModel(clone(rec), mEn), atteso)) valoriDiversi.push(caso);
+        const firmaEn = firma(mEn);
+        if (firmaEn !== firma(buildEditModel(clone(atteso), depsLingua(localeEn, 'en', regime)))
+          || firmaEn === firma(buildEditModel(clone(atteso), depsLingua(localeIt, 'it', regime)))) etichetteErrate.push(caso);
+        if (stato(mEn) !== statoIt) statoPerso.push(caso);
+        if (JSON.stringify(rec) !== base) baseModificata.push(caso);
+        const mIt2 = rilocalizzaEditModel(mEn, rec, depsLingua(localeIt, 'it', regime));
+        if (!isDeepStrictEqual(applyEditModel(clone(rec), mIt2), atteso) || stato(mIt2) !== statoIt) ritornoDiverso.push(caso);
+      }
+    }
+  }
+  const primi = (a) => a.slice(0, 5).join(', ');
+  check(`the model is rebuilt in the new language (${casi} cases: templates x types of record x versions of Art. 30(5))`,
+    nonRicostruiti.length === 0, primi(nonRicostruiti));
+  check('every value, including unsaved changes, is kept (same record as saving)', valoriDiversi.length === 0, primi(valoriDiversi));
+  check('the labels are those of an editor opened in the new language', etichetteErrate.length === 0, primi(etichetteErrate));
+  check('open sections and open guidance panels are kept', statoPerso.length === 0, primi(statoPerso));
+  check('the stored record is not modified', baseModificata.length === 0, primi(baseModificata));
+  check('back to Italian: same values and same state', ritornoDiverso.length === 0, primi(ritornoDiverso));
+  const rec0 = processingActivityFromTemplate(catalogo.templates[0], { id: 'pa-0' });
+  const m0 = buildEditModel(clone(rec0), depsLingua(localeIt, 'it', 'vigente'));
+  const finto = { ...m0, sezioni: [...m0.sezioni, { id: 'finta', campi: [] }] };
+  check('different structure: the current model is kept unchanged',
+    rilocalizzaEditModel(finto, rec0, depsLingua(localeEn, 'en', 'vigente')) === finto);
+  check('no model: nothing is rebuilt', rilocalizzaEditModel(null, rec0, depsLingua(localeEn, 'en', 'vigente')) === null);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

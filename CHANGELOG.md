@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of "e-mail"; field names, codes and validation are unchanged. Markdown
   documents declare specification 1.2.1.
 
+### Fixed
+- The titles of the detail view and of the editor follow the interface language when
+  it is changed while they are open.
+- The editor follows the interface language in full: changing it while editing
+  updates section titles, field labels, choices and guidance, and keeps unsaved
+  changes, open sections and open guidance panels.
+
 ## [1.8.0] - 2026-12-19
 
 Archived: DOI [10.5281/zenodo.25416460](https://doi.org/10.5281/zenodo.25416460) ·

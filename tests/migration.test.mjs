@@ -17,9 +17,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import Ajv2020Module from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 
-// --- Dexie stub: db.js only declares versions/stores/upgrades at import time.
-const chain = new Proxy(function () {}, { get: () => chain, apply: () => chain, construct: () => chain });
-globalThis.window = { Dexie: chain };
+// Dexie stub (shared): evaluated before db.js, which reads window.Dexie.
+import './dexie-stub.mjs';
 
 const S = await import('../public/js/schema.js');
 const { migrateProcessingActivity, migrateSettings, normalizeBilingualShapes, processingActivityFromTemplate } = await import('../public/js/db.js');

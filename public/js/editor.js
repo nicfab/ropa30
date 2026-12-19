@@ -398,6 +398,58 @@ export function applyEditModel(record, editModel) {
   return r;
 }
 
+// --- Interface language change while editing ---
+// The model holds its labels (CSP: plain properties), so another interface
+// language needs another model. rilocalizzaEditModel() builds it from the
+// values being edited, written onto a copy of recordBase with applyEditModel()
+// (the same path as saving: unsaved changes are kept, recordBase is not
+// changed), then carries over the state of the interface: open sections and
+// open guidance panels (idGuida is renumbered, so the state goes by position).
+// If the two models do not have the same structure, which is not expected,
+// the current model is returned unchanged, so that no typed value is lost.
+function strutturaUguale(a, b) {
+  if (!a || !b || a.sezioni.length !== b.sezioni.length) return false;
+  return a.sezioni.every((sa, i) => {
+    const sb = b.sezioni[i];
+    if (sa.id !== sb.id || sa.campi.length !== sb.campi.length) return false;
+    return sa.campi.every((ca, j) => {
+      const cb = sb.campi[j];
+      if (ca.chiave !== cb.chiave || ca.tipo !== cb.tipo) return false;
+      const fa = ca.figli || [];
+      const fb = cb.figli || [];
+      if (fa.length !== fb.length || fa.some((f, k) => f.chiave !== fb[k].chiave)) return false;
+      if ((ca.voci || []).length !== (cb.voci || []).length) return false;
+      const ra = ca.righe || [];
+      const rb = cb.righe || [];
+      if (ra.length !== rb.length) return false;
+      return ra.every((r, k) => r.campi.length === rb[k].campi.length
+        && r.campi.every((sc, h) => sc.chiave === rb[k].campi[h].chiave));
+    });
+  });
+}
+function trasferisciStato(da, a) {
+  da.sezioni.forEach((sd, i) => {
+    const sa = a.sezioni[i];
+    sa.aperta = !!sd.aperta;
+    sd.campi.forEach((cd, j) => {
+      const ca = sa.campi[j];
+      ca.guidaAperta = !!cd.guidaAperta;
+      (cd.figli || []).forEach((f, k) => { ca.figli[k].guidaAperta = !!f.guidaAperta; });
+      (cd.righe || []).forEach((r, k) => r.campi.forEach((sc, h) => {
+        ca.righe[k].campi[h].guidaAperta = !!sc.guidaAperta;
+      }));
+    });
+  });
+}
+export function rilocalizzaEditModel(editModel, recordBase, deps) {
+  if (!editModel || !Array.isArray(editModel.sezioni)) return editModel;
+  const lavoro = applyEditModel(JSON.parse(JSON.stringify(recordBase || {})), editModel);
+  const nuovo = buildEditModel(lavoro, deps || {});
+  if (!strutturaUguale(editModel, nuovo)) return editModel;
+  trasferisciStato(editModel, nuovo);
+  return nuovo;
+}
+
 // --- Blank builders for add/remove actions (used by app.js) ---
 export function nuovaVoceLista() {
   return { valIt: '', valEn: '' };

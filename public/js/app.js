@@ -38,7 +38,7 @@ import { esportaRegistroXlsx, nomeFileRegistro } from './exporters/xlsx.js';
 import { esportaRegistroOds } from './exporters/ods.js';
 import { costruisciDocumentoRegistro, scaricaDocumentoRegistro } from './exporters/documento-md.js';
 import { valutaObbligo, descriviEsito, regimeInVigore, registrazioneDovuta } from './obbligo.js';
-import { buildEditModel, numeraVoci, applyEditModel, nuovaVoceLista, nuovaRigaGruppo, aggiornaVisibilita, trovaPerIdGuida } from './editor.js';
+import { buildEditModel, numeraVoci, applyEditModel, nuovaVoceLista, nuovaRigaGruppo, aggiornaVisibilita, trovaPerIdGuida, rilocalizzaEditModel } from './editor.js';
 
 function ropa30App() {
   const translations    = { it: localeIt.ui,              en: localeEn.ui };
@@ -116,12 +116,11 @@ function ropa30App() {
     // Detail (read-only)
     trattamentoCorrente: null,
     trattamentoVm: null,
-    trattamentoTitolo: '',
     // Editor (Step C)
     editId: null,
     editRecord: null,        // working copy (deep clone via JSON) — protected until save
     editModel: { sezioni: [] }, // edit-model bound by the template (never null: avoids x-for teardown race)
-    editTitolo: '',
+    editNomeOriginale: null, // stored name of the activity being edited (see get editTitolo)
     editLingue: ['it'],      // from settings.registro.lingue (1 or 2 columns)
     editDirty: false,
     editSalvando: false,
@@ -207,7 +206,16 @@ function ropa30App() {
         // otherwise straight to the list.
         this.view = (this.denominazione.trim() === '') ? 'welcome' : 'lista';
 
-        this.$watch('lang', () => { this._mappaTrattamenti(); this._mappaTemplates(); if (this.view === 'dettaglio' && this.trattamentoCorrente) { this.trattamentoVm = this._costruisciVm(this.trattamentoCorrente); } });
+        this.$watch('lang', () => {
+          this._mappaTrattamenti(); this._mappaTemplates();
+          if (this.view === 'dettaglio' && this.trattamentoCorrente) { this.trattamentoVm = this._costruisciVm(this.trattamentoCorrente); }
+          // The editor model holds its labels: rebuild it in the new language,
+          // keeping unsaved values, open sections and open guidance panels.
+          if (this.view === 'editor' && this.editModel && this.editRecord) {
+            this.editModel = rilocalizzaEditModel(this.editModel, this.editRecord, this._depsEditor());
+            this._aggiornaEsitoEditor();
+          }
+        });
         this.$watch('queryRicerca', () => { this._filtra(); });
         this.$watch('filtroUnita', () => { this._filtra(); });
         this.$watch('filtroObbligo', () => { this._filtra(); });
@@ -543,6 +551,14 @@ function ropa30App() {
     },
     _sostituisci(tpl, vals) {
       return String(tpl || '').replace(/\{(\w+)\}/g, (s, k) => (k in vals ? String(vals[k]) : s));
+    },
+    // Titles follow the interface language: they are computed, not stored.
+    get trattamentoTitolo() {
+      const r = this.trattamentoCorrente;
+      return r ? (this._loc(r.nome) || this.L.sennaNome) : '';
+    },
+    get editTitolo() {
+      return this.editNomeOriginale ? (this._loc(this.editNomeOriginale) || this.L.sennaNome) : '';
     },
     get provenienzaVm() {
       const vm = { date: '', template: '', aggiornamento: false, aggTitolo: '', aggTesto: '', aggNote: [] };
@@ -1106,7 +1122,6 @@ function ropa30App() {
         const record = await getProcessingActivity(id);
         if (!record) { this.view = 'lista'; return; }
         this.trattamentoCorrente = record;
-        this.trattamentoTitolo = this._loc(record.nome) || this.L.sennaNome;
         this.trattamentoVm = this._costruisciVm(record);
         this.view = 'dettaglio';
         window.scrollTo(0, 0);
@@ -1119,7 +1134,6 @@ function ropa30App() {
       this.view = 'lista';
       this.trattamentoCorrente = null;
       this.trattamentoVm = null;
-      this.trattamentoTitolo = '';
     },
     chiediElimina() {
       if (!this.trattamentoCorrente) return;
@@ -1169,14 +1183,9 @@ function ropa30App() {
         this.editId = id;
         this.editRecord = JSON.parse(JSON.stringify(record));
         this.editLingue = Array.isArray(this.editRegistroLingue()) ? this.editRegistroLingue() : ['it'];
-        const loc = LOCALI[this.lang] || localeIt;
-        this.editModel = buildEditModel(this.editRecord, {
-          lingue: this.editLingue, detail: loc.detail, enums: loc.enums, guida: loc.guida,
-          azioni: this._azioniEditor(),
-          regime: this.regimeArt30, noteObbligo: (loc.obbligo && loc.obbligo.note) || {}
-        });
+        this.editModel = buildEditModel(this.editRecord, this._depsEditor());
         this._aggiornaEsitoEditor();
-        this.editTitolo = this._loc(record.nome) || this.L.sennaNome;
+        this.editNomeOriginale = record.nome;
         this.editDirty = false;
         this.editErroreSalva = false;
         this.chiediConfermaAnnulla = false;
@@ -1307,7 +1316,7 @@ function ropa30App() {
       this.editId = null;
       this.editRecord = null;
       this.editModel = { sezioni: [] };
-      this.editTitolo = '';
+      this.editNomeOriginale = null;
       this.editDirty = false;
       this.editErroreSalva = false;
       this.editNomeMancante = false;
@@ -1318,7 +1327,6 @@ function ropa30App() {
         const record = await getProcessingActivity(id);
         if (!record) { this.view = 'lista'; return; }
         this.trattamentoCorrente = record;
-        this.trattamentoTitolo = this._loc(record.nome) || this.L.sennaNome;
         this.trattamentoVm = this._costruisciVm(record);
         this.view = 'dettaglio';
         window.scrollTo(0, 0);
@@ -1338,6 +1346,16 @@ function ropa30App() {
       const sez = this.editModel.sezioni[si];
       const campo = sez ? sez.campi[ci] : null;
       return { campo, idx };
+    },
+    // Dependencies of the editor model in the interface language: used when
+    // the editor is opened and when the interface language changes.
+    _depsEditor() {
+      const loc = LOCALI[this.lang] || localeIt;
+      return {
+        lingue: this.editLingue, detail: loc.detail, enums: loc.enums, guida: loc.guida,
+        azioni: this._azioniEditor(),
+        regime: this.regimeArt30, noteObbligo: (loc.obbligo && loc.obbligo.note) || {}
+      };
     },
     // Interface labels used to name repeated items and their buttons.
     _azioniEditor() {
