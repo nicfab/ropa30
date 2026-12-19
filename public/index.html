@@ -969,6 +969,14 @@
                           <span class="block text-xs text-brand-600" x-text="L.exportOdsDesc"></span>
                         </span>
                       </button>
+                      <button type="button" x-on:click="esportaDocumento"
+                              class="w-full flex items-center gap-3 rounded-lg border border-brand-300 px-4 py-3 text-left hover:bg-brand-50">
+                        <svg class="w-5 h-5 shrink-0 text-brand-500" aria-hidden="true"><use href="#icon-download" /></svg>
+                        <span>
+                          <span class="block font-semibold text-brand-900" x-text="L.exportDocumento">Markdown</span>
+                          <span class="block text-xs text-brand-600" x-text="L.exportDocumentoDesc"></span>
+                        </span>
+                      </button>
                     </div>
                     <div class="mt-5 flex justify-end">
                       <button type="button" x-on:click="chiudiExportMenu"

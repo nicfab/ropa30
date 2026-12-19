@@ -34,8 +34,9 @@ import { scaricaBackup } from './exporters/backup.js';
 import { leggiFileBackup } from './importers/restore.js';
 import { encryptEnvelope, decryptEnvelope, isEncryptedEnvelope, MIN_PASSWORD_LENGTH } from './crypto/backup-crypto.js';
 import { buildModelloRegistro } from './exporters/registro-common.js';
-import { esportaRegistroXlsx } from './exporters/xlsx.js';
+import { esportaRegistroXlsx, nomeFileRegistro } from './exporters/xlsx.js';
 import { esportaRegistroOds } from './exporters/ods.js';
+import { costruisciDocumentoRegistro, scaricaDocumentoRegistro } from './exporters/documento-md.js';
 import { valutaObbligo, descriviEsito, regimeInVigore, registrazioneDovuta } from './obbligo.js';
 import { buildEditModel, numeraVoci, applyEditModel, nuovaVoceLista, nuovaRigaGruppo, aggiornaVisibilita, trovaPerIdGuida } from './editor.js';
 
@@ -423,6 +424,36 @@ function ropa30App() {
         this.exportMessage = this.L.exportFatto || 'Export completato';
       } catch (err) {
         console.error('[ropa30] esportaODS() error:', err);
+        this.exportError = true;
+        this.exportMessage = this.L.exportErrore || 'Errore durante l\u2019export';
+      }
+    },
+    // Markdown document of the register: same activities, extract and
+    // Art. 30(5) context as the other exports. The completeness of the data of
+    // the organisation is checked on the stored settings (getSettings).
+    async esportaDocumento() {
+      this.exportError = false;
+      try {
+        const loc = LOCALI[this.lang] || LOCALI.it;
+        const data = new Date();
+        const estratto = this.exportEstratto;
+        const settings = (await getSettings()) || {};
+        const ris = await costruisciDocumentoRegistro({
+          records: this.recordsPerExport,
+          lang: this.lang,
+          locale: loc,
+          tipoRegistro: this.registroAttivo === 'responsabile' ? 'responsabile' : 'titolare',
+          settings,
+          organizzazione: { denominazione: this.denominazione || '', righe: this.titolareRighe },
+          estratto,
+          obbligo: this._depsObbligo(),
+          data
+        });
+        scaricaDocumentoRegistro(ris.testo, nomeFileRegistro('md', data, estratto, this._exportLabels().fileSlug));
+        this.isExportMenuOpen = false;
+        this.exportMessage = this.L.exportFatto || 'Export completato';
+      } catch (err) {
+        console.error('[ropa30] esportaDocumento() error:', err);
         this.exportError = true;
         this.exportMessage = this.L.exportErrore || 'Errore durante l\u2019export';
       }

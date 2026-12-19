@@ -137,6 +137,12 @@ check('collapsible editor sections expose aria-expanded', /x-on:click="toggleSez
 check('status messages are live regions', /x-text="exportMessage"[^>]*role="status"/.test(html) && /x-text="restoreMessage"[^>]*role="status"/.test(html));
 check('page language is set and follows the UI language', /<html lang="it"[^>]*x-bind:lang="lang"/.test(html));
 check('skip link present', /skipToContent/.test(html));
+const bottoniExport = [...html.matchAll(/<button type="button" x-on:click="esporta(?:PDF|XLSX|ODS|Documento)"[\s\S]*?<\/button>/g)]
+  .map((m) => m[0]);
+check(`export dialog: ${bottoniExport.length} formats, each with a visible name and a description`,
+  bottoniExport.length === 4
+  && bottoniExport.every((b) => /x-text="L\.export[A-Za-z]+"/.test(b) && /x-text="L\.export[A-Za-z]+Desc"/.test(b))
+  && [localeIt, localeEn].every((l) => l.ui.exportDocumento && l.ui.exportDocumentoDesc));
 const bottoniGuida = [...html.matchAll(/<button\b(?:[^>"']|"[^"]*"|'[^']*')*x-on:click="toggleGuida"(?:[^>"']|"[^"]*"|'[^']*')*>/gs)].map((m) => m[0]);
 check(`guidance buttons found: ${bottoniGuida.length}`, bottoniGuida.length === 3);
 check('guidance buttons expose name, state and controlled region',
