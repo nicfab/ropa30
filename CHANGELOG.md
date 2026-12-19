@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-19
+
 ### Changed
 - Templates: the Italian texts cite legislation in the Italian style (for example
   "art. 6, par. 1, lett. a)" instead of "art. 6(1)(a)"), with uniform references to
@@ -376,6 +378,7 @@ First public release.
 - Contributing guidelines.
 - Security policy.
 
+[1.9.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.9.0
 [1.8.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.8.0
 [1.7.1]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.1
 [1.7.0]: https://codeberg.org/nicfab/ropa30/releases/tag/v1.7.0

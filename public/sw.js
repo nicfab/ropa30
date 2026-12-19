@@ -20,7 +20,7 @@
  * network-first strategy guarantees fresh files whenever the user is online.
  */
 
-const CACHE_NAME = 'ropa30-v3';
+const CACHE_NAME = 'ropa30-v4';
 
 // Core assets to precache for the first offline visit. Relative paths
 // (scope-friendly: works at site root or in a subdirectory). Keep in sync
